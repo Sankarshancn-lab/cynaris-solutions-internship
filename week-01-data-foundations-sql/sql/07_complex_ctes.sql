@@ -1,0 +1,5 @@
+CREATE OR REPLACE VIEW vw_monthly_running AS WITH monthly AS (SELECT CAST(DATE_TRUNC('month',order_date) AS DATE) month_start, SUM(sales) revenue FROM order_items GROUP BY 1) SELECT *, SUM(revenue) OVER(ORDER BY month_start ROWS UNBOUNDED PRECEDING) running_revenue FROM monthly;
+CREATE OR REPLACE VIEW vw_yoy_growth AS WITH yearly AS (SELECT EXTRACT(YEAR FROM order_date) sales_year, SUM(sales) revenue FROM order_items GROUP BY 1), prior AS (SELECT *, LAG(revenue) OVER(ORDER BY sales_year) previous_revenue FROM yearly) SELECT *, 100.0*(revenue-previous_revenue)/NULLIF(previous_revenue,0) yoy_pct FROM prior;
+CREATE OR REPLACE VIEW vw_top_product_region AS SELECT region, product_id, revenue FROM vw_product_ranks p WHERE revenue = (SELECT MAX(q.revenue) FROM vw_product_ranks q WHERE q.region=p.region);
+CREATE OR REPLACE VIEW vw_region_ranks AS WITH r AS (SELECT region, SUM(sales) revenue FROM order_items GROUP BY region) SELECT *, RANK() OVER(ORDER BY revenue DESC) revenue_rank FROM r;
+SELECT * FROM vw_monthly_running; SELECT * FROM vw_yoy_growth; SELECT * FROM vw_top_product_region; SELECT * FROM vw_region_ranks;

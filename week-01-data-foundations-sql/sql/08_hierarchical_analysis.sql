@@ -1,0 +1,6 @@
+-- Recursively propagate each subcategory total to its category and grand total.
+CREATE OR REPLACE VIEW vw_recursive_hierarchy AS WITH RECURSIVE h(level_no, category, sub_category, revenue) AS (SELECT 2, category, sub_category, SUM(sales) FROM order_items GROUP BY category, sub_category UNION ALL SELECT level_no-1, CASE WHEN level_no=2 THEN category ELSE NULL END, NULL, revenue FROM h WHERE level_no>0) SELECT level_no, category, sub_category, SUM(revenue) revenue FROM h GROUP BY level_no, category, sub_category;
+CREATE OR REPLACE VIEW vw_category_rollup AS SELECT category, sub_category, GROUPING(category) g_category, GROUPING(sub_category) g_subcategory, SUM(sales) revenue FROM order_items GROUP BY ROLLUP(category, sub_category);
+CREATE OR REPLACE VIEW vw_region_category_cube AS SELECT region, category, GROUPING(region) g_region, GROUPING(category) g_category, SUM(sales) revenue FROM order_items GROUP BY CUBE(region,category);
+CREATE OR REPLACE VIEW vw_grouping_sets AS SELECT region, segment, GROUPING(region) g_region, GROUPING(segment) g_segment, SUM(sales) revenue FROM order_items GROUP BY GROUPING SETS ((region),(segment),());
+SELECT * FROM vw_recursive_hierarchy; SELECT * FROM vw_category_rollup; SELECT * FROM vw_region_category_cube; SELECT * FROM vw_grouping_sets;

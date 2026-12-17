@@ -1,0 +1,21 @@
+region,category,g_region,g_category,revenue
+,,1,1,2297200.8603000008
+Central,,0,1,501239.89080000017
+South,,0,1,391721.9049999999
+West,,0,1,725457.8245000003
+East,,0,1,678781.2400000002
+West,Technology,0,0,251991.83199999997
+East,Office Supplies,0,0,205516.0549999999
+East,Furniture,0,0,208291.20400000009
+South,Technology,0,0,148771.9079999999
+Central,Technology,0,0,170416.3119999999
+West,Office Supplies,0,0,220853.24900000007
+Central,Furniture,0,0,163797.16380000004
+West,Furniture,0,0,252612.7435000003
+Central,Office Supplies,0,0,167026.41500000027
+South,Furniture,0,0,117298.6840000001
+East,Technology,0,0,264973.9810000003
+South,Office Supplies,0,0,125651.31299999992
+,Furniture,1,0,741999.7953000006
+,Technology,1,0,836154.033
+,Office Supplies,1,0,719047.0320000002
