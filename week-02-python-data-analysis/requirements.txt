@@ -1,0 +1,14 @@
+pandas==2.2.3
+numpy==1.26.4
+matplotlib==3.11.2
+seaborn==0.13.2
+plotly==6.1.2
+kaleido==1.0.0
+statsmodels==0.14.5
+ipykernel==7.4.0
+nbformat==5.11.1
+nbclient==0.11.0
+ipython==9.19.1
+pillow==13.0.0
+pytest==8.3.5
+ruff==0.17.7

@@ -1,0 +1,6 @@
+# Transaction-level datasets
+/outputs/exports/clean_data.csv
+/outputs/exports/numpy_enriched_data.csv
+
+# Customer-level data
+/outputs/exports/customer_segments.csv

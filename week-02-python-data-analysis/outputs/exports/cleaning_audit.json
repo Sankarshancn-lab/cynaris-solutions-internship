@@ -1,0 +1,21 @@
+{
+  "input_rows": 9994,
+  "output_rows": 9994,
+  "output_columns": 21,
+  "missing_values_before": 0,
+  "missing_values_after": 0,
+  "duplicates_removed": 0,
+  "duplicates_after": 0,
+  "numeric_imputations": {
+    "sales": 0,
+    "quantity": 0,
+    "discount": 0,
+    "profit": 0
+  },
+  "total_imputed_values": 0,
+  "total_revenue": 2297200.8603000003,
+  "total_profit": 286397.0217,
+  "unique_orders": 5009,
+  "unique_customers": 793,
+  "negative_profit_records": 1871
+}

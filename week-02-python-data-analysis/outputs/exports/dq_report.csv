@@ -1,0 +1,75 @@
+check,column,actual,expected,severity,status
+required_schema,dataset,[],No missing required columns,ERROR,PASS
+nonempty_dataset,dataset,9994,At least one record,ERROR,PASS
+missing_values,row_id,0,0,ERROR,PASS
+missing_values,order_id,0,0,ERROR,PASS
+missing_values,order_date,0,0,ERROR,PASS
+missing_values,ship_date,0,0,ERROR,PASS
+missing_values,ship_mode,0,0,ERROR,PASS
+missing_values,customer_id,0,0,ERROR,PASS
+missing_values,customer_name,0,0,ERROR,PASS
+missing_values,segment,0,0,ERROR,PASS
+missing_values,country,0,0,ERROR,PASS
+missing_values,city,0,0,ERROR,PASS
+missing_values,state,0,0,ERROR,PASS
+missing_values,postal_code,0,0,ERROR,PASS
+missing_values,region,0,0,ERROR,PASS
+missing_values,product_id,0,0,ERROR,PASS
+missing_values,category,0,0,ERROR,PASS
+missing_values,sub_category,0,0,ERROR,PASS
+missing_values,product_name,0,0,ERROR,PASS
+missing_values,sales,0,0,ERROR,PASS
+missing_values,quantity,0,0,ERROR,PASS
+missing_values,discount,0,0,ERROR,PASS
+missing_values,profit,0,0,ERROR,PASS
+duplicate_records,dataset,0,0,ERROR,PASS
+unique_row_identifiers,row_id,9994,9994,ERROR,PASS
+positive_row_identifiers,row_id,True,True,ERROR,PASS
+numeric_data_type,sales,float64,Numeric dtype,ERROR,PASS
+finite_numeric_values,sales,True,True,ERROR,PASS
+numeric_data_type,quantity,int64,Numeric dtype,ERROR,PASS
+finite_numeric_values,quantity,True,True,ERROR,PASS
+numeric_data_type,discount,float64,Numeric dtype,ERROR,PASS
+finite_numeric_values,discount,True,True,ERROR,PASS
+numeric_data_type,profit,float64,Numeric dtype,ERROR,PASS
+finite_numeric_values,profit,True,True,ERROR,PASS
+integer_data_type,quantity,int64,Integer dtype,ERROR,PASS
+integer_data_type,row_id,int64,Integer dtype,ERROR,PASS
+datetime_data_type,order_date,datetime64[ns],Datetime dtype,ERROR,PASS
+datetime_data_type,ship_date,datetime64[ns],Datetime dtype,ERROR,PASS
+text_data_type,order_id,string,String dtype,ERROR,PASS
+blank_text_values,order_id,0,0,ERROR,PASS
+text_data_type,ship_mode,string,String dtype,ERROR,PASS
+blank_text_values,ship_mode,0,0,ERROR,PASS
+text_data_type,customer_id,string,String dtype,ERROR,PASS
+blank_text_values,customer_id,0,0,ERROR,PASS
+text_data_type,customer_name,string,String dtype,ERROR,PASS
+blank_text_values,customer_name,0,0,ERROR,PASS
+text_data_type,segment,string,String dtype,ERROR,PASS
+blank_text_values,segment,0,0,ERROR,PASS
+text_data_type,country,string,String dtype,ERROR,PASS
+blank_text_values,country,0,0,ERROR,PASS
+text_data_type,city,string,String dtype,ERROR,PASS
+blank_text_values,city,0,0,ERROR,PASS
+text_data_type,state,string,String dtype,ERROR,PASS
+blank_text_values,state,0,0,ERROR,PASS
+text_data_type,postal_code,string,String dtype,ERROR,PASS
+blank_text_values,postal_code,0,0,ERROR,PASS
+text_data_type,region,string,String dtype,ERROR,PASS
+blank_text_values,region,0,0,ERROR,PASS
+text_data_type,product_id,string,String dtype,ERROR,PASS
+blank_text_values,product_id,0,0,ERROR,PASS
+text_data_type,category,string,String dtype,ERROR,PASS
+blank_text_values,category,0,0,ERROR,PASS
+text_data_type,sub_category,string,String dtype,ERROR,PASS
+blank_text_values,sub_category,0,0,ERROR,PASS
+text_data_type,product_name,string,String dtype,ERROR,PASS
+blank_text_values,product_name,0,0,ERROR,PASS
+nonnegative_sales,sales,0,0 negative values,ERROR,PASS
+positive_quantity,quantity,0,0 nonpositive values,ERROR,PASS
+valid_discount_range,discount,0,All values between 0 and 1,ERROR,PASS
+shipping_chronology,ship_date,0,0 invalid shipping dates,ERROR,PASS
+postal_code_format,postal_code,0,Five-digit text,ERROR,PASS
+reference_row_count,dataset,9994,9994,ERROR,PASS
+reference_revenue,dataset,2297200.8603000003,2297200.8603,ERROR,PASS
+reference_profit,dataset,286397.0217,286397.0217,ERROR,PASS
