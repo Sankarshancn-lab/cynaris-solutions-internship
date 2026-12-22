@@ -1,0 +1,53 @@
+table W4Future
+	lineageTag: 71ea4bdc-528e-4fe3-a6f0-422288dff512
+
+	column date
+		dataType: dateTime
+		lineageTag: 626726da-432c-4a3f-9527-1c3ea34cc428
+		summarizeBy: none
+		sourceColumn: date
+		formatString: yyyy-MM
+
+	column forecast_revenue
+		dataType: double
+		lineageTag: cb6e0ee8-8712-4654-8cf3-f7988e8ea7f6
+		summarizeBy: none
+		sourceColumn: forecast_revenue
+		formatString: #,0.00
+
+	column lower_95
+		dataType: double
+		lineageTag: 3897becb-1ef9-446b-9b85-566dd45d5b7b
+		summarizeBy: none
+		sourceColumn: lower_95
+		formatString: #,0.00
+
+	column upper_95
+		dataType: double
+		lineageTag: d0b0e888-8016-470c-86c8-4c2043447098
+		summarizeBy: none
+		sourceColumn: upper_95
+		formatString: #,0.00
+
+	measure 'W4 Future Revenue' = MAX(W4Future[forecast_revenue])
+		formatString: #,0.00
+		lineageTag: 0a28c34d-2cea-44ed-82bb-6275c0bbfbe0
+
+	measure 'W4 Prediction Lower' = MAX(W4Future[lower_95])
+		formatString: #,0.00
+		lineageTag: bd6617e2-1e74-4f7c-b195-9abacff31ef2
+
+	measure 'W4 Prediction Upper' = MAX(W4Future[upper_95])
+		formatString: #,0.00
+		lineageTag: a85b881e-3a44-42ff-91c2-17cec1634fa4
+
+	partition W4Future = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\Users\Asus\cynaris-solutions-internship\week-04\outputs\exports\04_three_month_forecast.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Clean = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"date", "forecast_revenue", "lower_95", "upper_95"}),
+					Typed = Table.TransformColumnTypes(Clean, {{"date", type date}, {"forecast_revenue", type number}, {"lower_95", type number}, {"upper_95", type number}}, "en-US")
+				in
+					Typed

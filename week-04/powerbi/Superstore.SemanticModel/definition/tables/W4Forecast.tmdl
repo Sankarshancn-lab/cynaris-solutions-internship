@@ -1,0 +1,62 @@
+table W4Forecast
+	lineageTag: 30eb53e7-6148-4d1d-8a06-d8561e98bab8
+
+	column date
+		dataType: dateTime
+		lineageTag: 85817e50-29df-42d0-a60e-b3858254f451
+		summarizeBy: none
+		sourceColumn: date
+		formatString: yyyy-MM
+
+	column actual_revenue
+		dataType: double
+		lineageTag: 1c8f0867-55ff-41da-af93-d3492bbe17c1
+		summarizeBy: none
+		sourceColumn: actual_revenue
+		formatString: #,0.00
+
+	column forecast_revenue
+		dataType: double
+		lineageTag: ee1d12fb-bac5-4c8f-a370-a36b41469838
+		summarizeBy: none
+		sourceColumn: forecast_revenue
+		formatString: #,0.00
+
+	column lower_95
+		dataType: double
+		lineageTag: 2f2fcedc-28b9-44f5-a45c-b07d3b8c187b
+		summarizeBy: none
+		sourceColumn: lower_95
+		formatString: #,0.00
+
+	column upper_95
+		dataType: double
+		lineageTag: b137194a-d767-46be-ac7c-355f3066fbc0
+		summarizeBy: none
+		sourceColumn: upper_95
+		formatString: #,0.00
+
+	column series_type
+		dataType: string
+		lineageTag: d3be3c98-3ee7-4eca-8ef0-7a23868f60a4
+		summarizeBy: none
+		sourceColumn: series_type
+
+	measure 'W4 Historical Revenue' = MAX(W4Forecast[actual_revenue])
+		formatString: #,0.00
+		lineageTag: 78bc5979-e9b4-4be3-a022-2993a1ca992a
+
+	measure 'W4 Forecast Revenue' = MAX(W4Forecast[forecast_revenue])
+		formatString: #,0.00
+		lineageTag: df4e89eb-650d-42e1-ab2c-c4845748b23f
+
+	partition W4Forecast = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\Users\Asus\cynaris-solutions-internship\week-04\outputs\exports\04_powerbi_forecast.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Clean = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"date", "actual_revenue", "forecast_revenue", "lower_95", "upper_95", "series_type"}),
+					Typed = Table.TransformColumnTypes(Clean, {{"date", type date}, {"actual_revenue", type number}, {"forecast_revenue", type number}, {"lower_95", type number}, {"upper_95", type number}, {"series_type", type text}}, "en-US")
+				in
+					Typed

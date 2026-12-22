@@ -1,0 +1,47 @@
+table W4Descriptive
+	lineageTag: 8045db99-c092-4fda-a2f4-e78874cb3384
+
+	column metric
+		dataType: string
+		lineageTag: cb72564e-eb5b-4cfa-bdda-ef47f8707c9b
+		summarizeBy: none
+		sourceColumn: metric
+
+	column mean
+		dataType: double
+		lineageTag: f50ee087-bfba-49d2-8bb1-b01f68b5c9e6
+		summarizeBy: none
+		sourceColumn: mean
+		formatString: #,0.00
+
+	column median
+		dataType: double
+		lineageTag: 5e427741-76f5-48da-8a2c-27a384690d27
+		summarizeBy: none
+		sourceColumn: median
+		formatString: #,0.00
+
+	column std
+		dataType: double
+		lineageTag: 396d1b81-4845-41cb-a399-b26edbf896d3
+		summarizeBy: none
+		sourceColumn: std
+		formatString: #,0.00
+
+	column skewness
+		dataType: double
+		lineageTag: 789d4339-fb48-491d-bcc5-3b8c4aa17639
+		summarizeBy: none
+		sourceColumn: skewness
+		formatString: #,0.00
+
+	partition W4Descriptive = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\Users\Asus\cynaris-solutions-internship\week-04\outputs\exports\08_powerbi_descriptive.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Clean = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"metric", "mean", "median", "std", "skewness"}),
+					Typed = Table.TransformColumnTypes(Clean, {{"metric", type text}, {"mean", type number}, {"median", type number}, {"std", type number}, {"skewness", type number}}, "en-US")
+				in
+					Typed

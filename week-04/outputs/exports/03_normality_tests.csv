@@ -1,0 +1,3 @@
+series,observations,shapiro_statistic,p_value,alpha,decision
+Monthly revenue,48,0.9553076306600823,0.0652550839934393,0.05,Fail to reject normality
+Log monthly revenue,48,0.9433683637006808,0.021909976480697924,0.05,Reject normality

@@ -1,0 +1,106 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "9aa7f83a000c40b2a180",
+    "position": {
+        "x": 650.0,
+        "y": 860,
+        "z": 1000,
+        "width": 610.0,
+        "height": 390,
+        "tabOrder": 1000
+    },
+    "visual": {
+        "visualType": "lineChart",
+        "query": {
+            "queryState": {
+                "Category": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Trend"
+                                        }
+                                    },
+                                    "Property": "date"
+                                }
+                            },
+                            "queryRef": "W4Trend.date",
+                            "nativeQueryRef": "Month"
+                        }
+                    ]
+                },
+                "Y": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Trend"
+                                        }
+                                    },
+                                    "Property": "W4 Estimated Revenue"
+                                }
+                            },
+                            "queryRef": "W4Trend.W4 Estimated Revenue",
+                            "nativeQueryRef": "W4 Estimated Revenue"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Trend"
+                                        }
+                                    },
+                                    "Property": "W4 Trend Lower"
+                                }
+                            },
+                            "queryRef": "W4Trend.W4 Trend Lower",
+                            "nativeQueryRef": "W4 Trend Lower"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Trend"
+                                        }
+                                    },
+                                    "Property": "W4 Trend Upper"
+                                }
+                            },
+                            "queryRef": "W4Trend.W4 Trend Upper",
+                            "nativeQueryRef": "W4 Trend Upper"
+                        }
+                    ]
+                }
+            }
+        },
+        "visualContainerObjects": {
+            "title": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "text": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'All Regions - Seasonal Revenue Mean and 95% CI'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": false
+    }
+}

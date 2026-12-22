@@ -1,0 +1,28 @@
+{
+    "mode": "Analytics and presentation configuration",
+    "json_validation": "PASS",
+    "modified_visual_definitions": 15,
+    "backup_directory": "C:\\Users\\Asus\\AppData\\Local\\Temp\\week04_final_powerbi_vrihewuc",
+    "modified_files": [
+        "definition\\pages\\231f3a99a5155464a670\\visuals\\b5bd7725a70b482ea14b\\visual.json",
+        "definition\\pages\\231f3a99a5155464a670\\visuals\\9aa7f83a000c40b2a180\\visual.json",
+        "definition\\pages\\008eaf2a9eb14bc0bdd4\\visuals\\cdaff54ea7b24012af21\\visual.json",
+        "definition\\pages\\008eaf2a9eb14bc0bdd4\\visuals\\e67ec5a4f8a5482ba340\\visual.json",
+        "definition\\pages\\46e5b49f27724298a917\\visuals\\ff12bb8ce0c84024970b\\visual.json",
+        "definition\\pages\\46e5b49f27724298a917\\visuals\\f9e63d60185e45de9a20\\visual.json",
+        "definition\\pages\\46e5b49f27724298a917\\visuals\\cb0befb8cf4f4591a3fd\\visual.json",
+        "definition\\pages\\46e5b49f27724298a917\\visuals\\7cefbafdabf345bab2db\\visual.json",
+        "definition\\pages\\46e5b49f27724298a917\\visuals\\32163795ca44425ab47c\\visual.json",
+        "definition\\pages\\46e5b49f27724298a917\\visuals\\459672d146ec4b6e92be\\visual.json",
+        "definition\\pages\\46e5b49f27724298a917\\visuals\\5cb54675080f47da9f4b\\visual.json",
+        "definition\\pages\\46e5b49f27724298a917\\visuals\\dce9d5a6611548bd9a22\\visual.json",
+        "definition\\pages\\231f3a99a5155464a670\\visuals\\4b001e0fd084596cadd1\\visual.json",
+        "definition\\pages\\451056f8fc6950bc9627\\visuals\\fd996dd3bcb8535697e3\\visual.json",
+        "definition\\pages\\f372f774d9e9a430edea\\visuals\\107c7ecf6daa5a0ba0d8\\visual.json"
+    ],
+    "semantic_model_modified": false,
+    "rls_modified": false,
+    "desktop_rendering_validation": "PENDING",
+    "native_reference_lines": "PENDING",
+    "pbix_export": "PENDING"
+}

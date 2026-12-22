@@ -1,0 +1,106 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "e67ec5a4f8a5482ba340",
+    "position": {
+        "x": 24,
+        "y": 440,
+        "z": 1000,
+        "width": 610,
+        "height": 410,
+        "tabOrder": 1000
+    },
+    "visual": {
+        "visualType": "lineChart",
+        "query": {
+            "queryState": {
+                "Category": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Future"
+                                        }
+                                    },
+                                    "Property": "date"
+                                }
+                            },
+                            "queryRef": "W4Future.date",
+                            "nativeQueryRef": "Month"
+                        }
+                    ]
+                },
+                "Y": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Future"
+                                        }
+                                    },
+                                    "Property": "W4 Future Revenue"
+                                }
+                            },
+                            "queryRef": "W4Future.W4 Future Revenue",
+                            "nativeQueryRef": "W4 Future Revenue"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Future"
+                                        }
+                                    },
+                                    "Property": "W4 Prediction Lower"
+                                }
+                            },
+                            "queryRef": "W4Future.W4 Prediction Lower",
+                            "nativeQueryRef": "W4 Prediction Lower"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Future"
+                                        }
+                                    },
+                                    "Property": "W4 Prediction Upper"
+                                }
+                            },
+                            "queryRef": "W4Future.W4 Prediction Upper",
+                            "nativeQueryRef": "W4 Prediction Upper"
+                        }
+                    ]
+                }
+            }
+        },
+        "visualContainerObjects": {
+            "title": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "text": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Jan-Mar 2018 ARIMA Forecast and 95% Prediction Interval'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": false
+    }
+}

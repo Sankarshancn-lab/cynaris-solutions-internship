@@ -1,0 +1,152 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "b5bd7725a70b482ea14b",
+    "position": {
+        "x": 20,
+        "y": 860,
+        "z": 1000,
+        "width": 610.0,
+        "height": 390,
+        "tabOrder": 1000
+    },
+    "visual": {
+        "visualType": "lineChart",
+        "query": {
+            "queryState": {
+                "Category": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Trend"
+                                        }
+                                    },
+                                    "Property": "date"
+                                }
+                            },
+                            "queryRef": "W4Trend.date",
+                            "nativeQueryRef": "Month"
+                        }
+                    ]
+                },
+                "Y": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Trend"
+                                        }
+                                    },
+                                    "Property": "W4 Actual Revenue"
+                                }
+                            },
+                            "queryRef": "W4Trend.W4 Actual Revenue",
+                            "nativeQueryRef": "W4 Actual Revenue"
+                        }
+                    ]
+                }
+            }
+        },
+        "visualContainerObjects": {
+            "title": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "text": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'All Regions - Revenue Trend and Native Forecast'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": false,
+        "objects": {
+            "trend": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "lineColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#EA580C'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "transparency": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "20D"
+                                }
+                            }
+                        },
+                        "style": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'dashed'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "forecast": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "forecastLength": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "3L"
+                                }
+                            }
+                        },
+                        "confidenceLevel": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "95D"
+                                }
+                            }
+                        },
+                        "confidenceBandStyle": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'fill'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}

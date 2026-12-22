@@ -1,0 +1,102 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "94a517965cd74200b75f",
+    "position": {
+        "x": 654,
+        "y": 440,
+        "z": 1000,
+        "width": 602,
+        "height": 410,
+        "tabOrder": 1000
+    },
+    "visual": {
+        "visualType": "tableEx",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Future"
+                                        }
+                                    },
+                                    "Property": "date"
+                                }
+                            },
+                            "queryRef": "W4Future.date",
+                            "nativeQueryRef": "Month"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Future"
+                                        }
+                                    },
+                                    "Property": "forecast_revenue"
+                                }
+                            },
+                            "queryRef": "W4Future.forecast_revenue",
+                            "nativeQueryRef": "Forecast"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Future"
+                                        }
+                                    },
+                                    "Property": "lower_95"
+                                }
+                            },
+                            "queryRef": "W4Future.lower_95",
+                            "nativeQueryRef": "Lower 95%"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Future"
+                                        }
+                                    },
+                                    "Property": "upper_95"
+                                }
+                            },
+                            "queryRef": "W4Future.upper_95",
+                            "nativeQueryRef": "Upper 95%"
+                        }
+                    ]
+                }
+            }
+        },
+        "visualContainerObjects": {
+            "title": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "text": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Three-Month Forecast Detail (USD)'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": false
+    }
+}

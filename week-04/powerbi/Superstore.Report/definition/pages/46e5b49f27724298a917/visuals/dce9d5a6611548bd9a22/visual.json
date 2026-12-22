@@ -1,0 +1,131 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "dce9d5a6611548bd9a22",
+    "position": {
+        "x": 654,
+        "y": 20,
+        "z": 1000,
+        "width": 602,
+        "height": 255,
+        "tabOrder": 1000
+    },
+    "visual": {
+        "visualType": "tableEx",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Regression"
+                                        }
+                                    },
+                                    "Property": "model"
+                                }
+                            },
+                            "queryRef": "W4Regression.model",
+                            "nativeQueryRef": "Model"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Regression"
+                                        }
+                                    },
+                                    "Property": "estimate"
+                                }
+                            },
+                            "queryRef": "W4Regression.estimate",
+                            "nativeQueryRef": "Slope"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Regression"
+                                        }
+                                    },
+                                    "Property": "unit"
+                                }
+                            },
+                            "queryRef": "W4Regression.unit",
+                            "nativeQueryRef": "Unit"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Regression"
+                                        }
+                                    },
+                                    "Property": "p_value"
+                                }
+                            },
+                            "queryRef": "W4Regression.p_value",
+                            "nativeQueryRef": "p-value"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Regression"
+                                        }
+                                    },
+                                    "Property": "r_squared"
+                                }
+                            },
+                            "queryRef": "W4Regression.r_squared",
+                            "nativeQueryRef": "R squared"
+                        }
+                    ]
+                }
+            }
+        },
+        "visualContainerObjects": {
+            "title": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "text": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'OLS Regression Results'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": false,
+        "objects": {
+            "values": [
+                {
+                    "properties": {
+                        "wordWrap": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}

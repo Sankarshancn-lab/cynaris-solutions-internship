@@ -1,0 +1,6 @@
+metric,estimate,lower_95,upper_95,unit,method
+Average order value,458.61466566180883,432.90590978388906,485.0578388380913,USD,Order-level bootstrap
+Profit margin,12.467217240315604,10.577823567146261,14.283957921139196,%,Order-level ratio bootstrap
+Average quantity per order,7.560990217608305,7.392887801956478,7.73428329007786,units,Order-level bootstrap
+Average monthly revenue,47858.35125625,41108.66750052084,54839.25232359374,USD,12-month circular block bootstrap
+Geometric mean monthly YoY growth,20.359336679085043,9.95417901158796,30.685690610966805,%,12-month circular block bootstrap

@@ -1,0 +1,10 @@
+{
+    "model": "ARIMA(1,1,1) with drift and annual Fourier terms",
+    "training_observations": 48,
+    "forecast_horizon": 3,
+    "final_model_converged": true,
+    "all_backtests_converged": true,
+    "final_model_warnings": [],
+    "evaluation_observations_per_model": 12,
+    "best_model_by_mae": "ARIMA"
+}

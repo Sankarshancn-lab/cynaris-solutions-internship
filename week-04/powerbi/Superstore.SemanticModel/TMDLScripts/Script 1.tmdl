@@ -1,0 +1,330 @@
+createOrReplace
+
+	table DimProduct
+
+		column ProductKey
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: ProductKey
+
+		column product_id
+			dataType: string
+			summarizeBy: none
+			sourceColumn: product_id
+
+		column product_name
+			dataType: string
+			summarizeBy: none
+			sourceColumn: product_name
+
+		column category
+			dataType: string
+			summarizeBy: none
+			sourceColumn: category
+
+		column sub_category
+			dataType: string
+			summarizeBy: none
+			sourceColumn: sub_category
+
+		partition DimProduct = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Asus\cynaris-solutions-internship\week-02-python-data-analysis\outputs\exports\clean_data.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"row_id", Int64.Type}, {"order_id", type text}, {"order_date", type date}, {"ship_date", type date}, {"ship_mode", type text}, {"customer_id", type text}, {"customer_name", type text}, {"segment", type text}, {"country", type text}, {"city", type text}, {"state", type text}, {"postal_code", type text}, {"region", type text}, {"product_id", type text}, {"category", type text}, {"sub_category", type text}, {"product_name", type text}, {"sales", type number}, {"quantity", Int64.Type}, {"discount", type number}, {"profit", type number}}, "en-US"),
+				    Selected = Table.SelectColumns(Typed, {"product_id", "product_name", "category", "sub_category"}),
+				    UniqueRows = Table.Distinct(Selected),
+				    Sorted = Table.Sort(UniqueRows, {{"product_id", Order.Ascending}, {"product_name", Order.Ascending}, {"category", Order.Ascending}, {"sub_category", Order.Ascending}}),
+				    Result = Table.AddIndexColumn(Sorted, "ProductKey", 1, 1, Int64.Type)
+				in
+				    Result
+
+	table DimCustomer
+
+		column CustomerKey
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: CustomerKey
+
+		column customer_id
+			dataType: string
+			summarizeBy: none
+			sourceColumn: customer_id
+
+		column customer_name
+			dataType: string
+			summarizeBy: none
+			sourceColumn: customer_name
+
+		column segment
+			dataType: string
+			summarizeBy: none
+			sourceColumn: segment
+
+		partition DimCustomer = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Asus\cynaris-solutions-internship\week-02-python-data-analysis\outputs\exports\clean_data.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"row_id", Int64.Type}, {"order_id", type text}, {"order_date", type date}, {"ship_date", type date}, {"ship_mode", type text}, {"customer_id", type text}, {"customer_name", type text}, {"segment", type text}, {"country", type text}, {"city", type text}, {"state", type text}, {"postal_code", type text}, {"region", type text}, {"product_id", type text}, {"category", type text}, {"sub_category", type text}, {"product_name", type text}, {"sales", type number}, {"quantity", Int64.Type}, {"discount", type number}, {"profit", type number}}, "en-US"),
+				    Selected = Table.SelectColumns(Typed, {"customer_id", "customer_name", "segment"}),
+				    UniqueRows = Table.Distinct(Selected),
+				    Sorted = Table.Sort(UniqueRows, {{"customer_id", Order.Ascending}, {"customer_name", Order.Ascending}, {"segment", Order.Ascending}}),
+				    Result = Table.AddIndexColumn(Sorted, "CustomerKey", 1, 1, Int64.Type)
+				in
+				    Result
+
+	table DimGeography
+
+		column GeographyKey
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: GeographyKey
+
+		column country
+			dataType: string
+			summarizeBy: none
+			sourceColumn: country
+
+		column region
+			dataType: string
+			summarizeBy: none
+			sourceColumn: region
+
+		column state
+			dataType: string
+			summarizeBy: none
+			sourceColumn: state
+
+		column city
+			dataType: string
+			summarizeBy: none
+			sourceColumn: city
+
+		column postal_code
+			dataType: string
+			summarizeBy: none
+			sourceColumn: postal_code
+
+		partition DimGeography = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Asus\cynaris-solutions-internship\week-02-python-data-analysis\outputs\exports\clean_data.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"row_id", Int64.Type}, {"order_id", type text}, {"order_date", type date}, {"ship_date", type date}, {"ship_mode", type text}, {"customer_id", type text}, {"customer_name", type text}, {"segment", type text}, {"country", type text}, {"city", type text}, {"state", type text}, {"postal_code", type text}, {"region", type text}, {"product_id", type text}, {"category", type text}, {"sub_category", type text}, {"product_name", type text}, {"sales", type number}, {"quantity", Int64.Type}, {"discount", type number}, {"profit", type number}}, "en-US"),
+				    Selected = Table.SelectColumns(Typed, {"country", "region", "state", "city", "postal_code"}),
+				    UniqueRows = Table.Distinct(Selected),
+				    Sorted = Table.Sort(UniqueRows, {{"country", Order.Ascending}, {"region", Order.Ascending}, {"state", Order.Ascending}, {"city", Order.Ascending}, {"postal_code", Order.Ascending}}),
+				    Result = Table.AddIndexColumn(Sorted, "GeographyKey", 1, 1, Int64.Type)
+				in
+				    Result
+
+	table DimDate
+
+		column Date
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: Date
+			formatString: yyyy-MM-dd
+			annotation UnderlyingDateTimeDataType = Date
+
+		column Year
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: Year
+
+		column Quarter
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Quarter
+
+		column Month
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Month
+
+		column MonthNumber
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: MonthNumber
+
+		column YearMonth
+			dataType: string
+			summarizeBy: none
+			sourceColumn: YearMonth
+
+		column YearMonthSort
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: YearMonthSort
+
+		partition DimDate = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Asus\cynaris-solutions-internship\week-02-python-data-analysis\outputs\exports\clean_data.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"row_id", Int64.Type}, {"order_id", type text}, {"order_date", type date}, {"ship_date", type date}, {"ship_mode", type text}, {"customer_id", type text}, {"customer_name", type text}, {"segment", type text}, {"country", type text}, {"city", type text}, {"state", type text}, {"postal_code", type text}, {"region", type text}, {"product_id", type text}, {"category", type text}, {"sub_category", type text}, {"product_name", type text}, {"sales", type number}, {"quantity", Int64.Type}, {"discount", type number}, {"profit", type number}}, "en-US"),
+				    StartDate = Date.StartOfYear(List.Min(Typed[order_date])),
+				    EndDate = Date.EndOfYear(List.Max(Typed[order_date])),
+				    Dates = List.Dates(StartDate, Duration.Days(EndDate - StartDate) + 1, #duration(1, 0, 0, 0)),
+				    Calendar = Table.FromColumns({Dates}, {"Date"}),
+				    DateType = Table.TransformColumnTypes(Calendar, {{"Date", type date}}),
+				    Year = Table.AddColumn(DateType, "Year", each Date.Year([Date]), Int64.Type),
+				    Quarter = Table.AddColumn(Year, "Quarter", each "Q" & Text.From(Date.QuarterOfYear([Date])), type text),
+				    Month = Table.AddColumn(Quarter, "Month", each Date.MonthName([Date], "en-US"), type text),
+				    MonthNo = Table.AddColumn(Month, "MonthNumber", each Date.Month([Date]), Int64.Type),
+				    YearMonth = Table.AddColumn(MonthNo, "YearMonth", each Date.ToText([Date], "yyyy-MM"), type text),
+				    Result = Table.AddColumn(YearMonth, "YearMonthSort", each [Year] * 100 + [MonthNumber], Int64.Type)
+				in
+				    Result
+
+	table FactSales
+
+		column row_id
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: row_id
+
+		column order_id
+			dataType: string
+			summarizeBy: none
+			sourceColumn: order_id
+
+		column order_date
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: order_date
+			formatString: yyyy-MM-dd
+			annotation UnderlyingDateTimeDataType = Date
+
+		column ship_date
+			dataType: dateTime
+			summarizeBy: none
+			sourceColumn: ship_date
+			formatString: yyyy-MM-dd
+			annotation UnderlyingDateTimeDataType = Date
+
+		column ship_mode
+			dataType: string
+			summarizeBy: none
+			sourceColumn: ship_mode
+
+		column ProductKey
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: ProductKey
+
+		column CustomerKey
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: CustomerKey
+
+		column GeographyKey
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: GeographyKey
+
+		column sales
+			dataType: double
+			summarizeBy: none
+			sourceColumn: sales
+
+		column quantity
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: quantity
+
+		column discount
+			dataType: double
+			summarizeBy: none
+			sourceColumn: discount
+
+		column profit
+			dataType: double
+			summarizeBy: none
+			sourceColumn: profit
+
+		measure 'Total Revenue' = SUM(FactSales[sales])
+			formatString: $#,##0.00
+
+		measure 'Total Profit' = SUM(FactSales[profit])
+			formatString: $#,##0.00
+
+		measure 'Total Orders' = DISTINCTCOUNT(FactSales[order_id])
+			formatString: #,##0
+
+		measure 'Total Quantity' = SUM(FactSales[quantity])
+			formatString: #,##0
+
+		measure 'Average Order Value' = DIVIDE([Total Revenue], [Total Orders])
+			formatString: $#,##0.00
+
+		measure 'Profit Margin' = DIVIDE([Total Profit], [Total Revenue])
+			formatString: 0.00%
+
+		measure 'Revenue SPLY' = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(DimDate[Date]))
+			formatString: $#,##0.00
+
+		measure 'Revenue Previous Month' = CALCULATE([Total Revenue], DATEADD(DimDate[Date], -1, MONTH))
+			formatString: $#,##0.00
+
+		measure 'YoY Growth' = DIVIDE([Total Revenue] - [Revenue SPLY], [Revenue SPLY])
+			formatString: 0.00%
+
+		measure 'MoM Growth' = DIVIDE([Total Revenue] - [Revenue Previous Month], [Revenue Previous Month])
+			formatString: 0.00%
+
+		measure 'Revenue MTD' = TOTALMTD([Total Revenue], DimDate[Date])
+			formatString: $#,##0.00
+
+		measure 'Revenue QTD' = TOTALQTD([Total Revenue], DimDate[Date])
+			formatString: $#,##0.00
+
+		measure 'Revenue YTD' = TOTALYTD([Total Revenue], DimDate[Date])
+			formatString: $#,##0.00
+
+		measure 'Top Product' = CONCATENATEX(TOPN(1, FILTER(VALUES(DimProduct[product_name]), NOT ISBLANK([Total Revenue])), [Total Revenue], DESC, DimProduct[product_name], ASC), DimProduct[product_name], ", ")
+
+		partition FactSales = m
+			mode: import
+			source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Asus\cynaris-solutions-internship\week-02-python-data-analysis\outputs\exports\clean_data.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"row_id", Int64.Type}, {"order_id", type text}, {"order_date", type date}, {"ship_date", type date}, {"ship_mode", type text}, {"customer_id", type text}, {"customer_name", type text}, {"segment", type text}, {"country", type text}, {"city", type text}, {"state", type text}, {"postal_code", type text}, {"region", type text}, {"product_id", type text}, {"category", type text}, {"sub_category", type text}, {"product_name", type text}, {"sales", type number}, {"quantity", Int64.Type}, {"discount", type number}, {"profit", type number}}, "en-US"),
+				    Merge0 = Table.NestedJoin(Typed, {"product_id", "product_name", "category", "sub_category"}, DimProduct, {"product_id", "product_name", "category", "sub_category"}, "Lookup", JoinKind.LeftOuter),
+				    Expand0 = Table.ExpandTableColumn(Merge0, "Lookup", {"ProductKey"}, {"ProductKey"}),
+				    Merge1 = Table.NestedJoin(Expand0, {"customer_id", "customer_name", "segment"}, DimCustomer, {"customer_id", "customer_name", "segment"}, "Lookup", JoinKind.LeftOuter),
+				    Expand1 = Table.ExpandTableColumn(Merge1, "Lookup", {"CustomerKey"}, {"CustomerKey"}),
+				    Merge2 = Table.NestedJoin(Expand1, {"country", "region", "state", "city", "postal_code"}, DimGeography, {"country", "region", "state", "city", "postal_code"}, "Lookup", JoinKind.LeftOuter),
+				    Expand2 = Table.ExpandTableColumn(Merge2, "Lookup", {"GeographyKey"}, {"GeographyKey"}),
+				    Selected = Table.SelectColumns(Expand2, {"row_id", "order_id", "order_date", "ship_date", "ship_mode", "ProductKey", "CustomerKey", "GeographyKey", "sales", "quantity", "discount", "profit"}),
+				    Result = if Table.RowCount(Selected) <> Table.RowCount(Typed) then error "Fact row count reconciliation failed" else if Table.RowCount(Table.SelectRows(Selected, each [ProductKey] = null or [CustomerKey] = null or [GeographyKey] = null)) > 0 then error "Missing dimension keys" else Selected
+				in
+				    Result
+
+	relationship 8ee3519d-2b0b-56d0-81cb-a50c03b319c4
+		fromColumn: FactSales.ProductKey
+		toColumn: DimProduct.ProductKey
+
+	relationship b7ba923d-4221-5fc0-94d6-dcb6e8410726
+		fromColumn: FactSales.CustomerKey
+		toColumn: DimCustomer.CustomerKey
+
+	relationship 86ed170e-d194-5ec9-bfcf-75bfba982ca3
+		fromColumn: FactSales.GeographyKey
+		toColumn: DimGeography.GeographyKey
+
+	relationship 096aa650-4f42-5d8b-8e18-26031a864999
+		fromColumn: FactSales.order_date
+		toColumn: DimDate.Date
+
+	role 'Region Manager'
+		modelPermission: read
+
+		tablePermission DimGeography = DimGeography[region] = "West"

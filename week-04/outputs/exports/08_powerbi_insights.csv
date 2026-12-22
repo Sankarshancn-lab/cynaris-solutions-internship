@@ -1,0 +1,5 @@
+insight,adjusted_p_value,effect_size,decision,summary
+Product discount and revenue,0.0048786950505284,0.1776561075008438,Significant,High-discount products: $497.22 higher revenue per product. High-discount orders: $169.78 lower revenue per order. Association only.
+Regional Welch ANOVA,0.9127979501616026,0.0005518581876738,Not significant,Regional mean order revenue comparison. Non-significance does not establish equality.
+Peak versus off-peak revenue,7.26375947874032e-05,2.315040256249065,Significant,"Peak monthly revenue: $84,719.32; off-peak: $40,486.16."
+Category-region purchase association,0.9127979501616026,0.0202036729403653,Not significant,Dominant product category and region association tested at order level.

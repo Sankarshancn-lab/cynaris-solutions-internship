@@ -1,0 +1,66 @@
+table W4Regression
+	lineageTag: c677ef8e-58ef-4a7b-b7dc-28f5898a8e3c
+
+	column model
+		dataType: string
+		lineageTag: 797447c9-9662-4bc9-b281-81da86baa6be
+		summarizeBy: none
+		sourceColumn: model
+
+	column coefficient
+		dataType: string
+		lineageTag: 8f8f6822-df4f-4ef5-9462-0f97dce8a65d
+		summarizeBy: none
+		sourceColumn: coefficient
+
+	column estimate
+		dataType: double
+		lineageTag: f24bf842-56ab-45d5-93e7-7efcc713e210
+		summarizeBy: none
+		sourceColumn: estimate
+		formatString: #,0.00
+
+	column p_value
+		dataType: double
+		lineageTag: f9fc9173-8986-49b2-9a18-70900d772b32
+		summarizeBy: none
+		sourceColumn: p_value
+		formatString: 0.000000
+
+	column lower_95
+		dataType: double
+		lineageTag: 4592f0b3-77d4-413e-8a10-cb556f4c7e25
+		summarizeBy: none
+		sourceColumn: lower_95
+		formatString: #,0.00
+
+	column upper_95
+		dataType: double
+		lineageTag: e0da2f73-66ee-4dae-8c7b-4e4493329924
+		summarizeBy: none
+		sourceColumn: upper_95
+		formatString: #,0.00
+
+	column r_squared
+		dataType: double
+		lineageTag: 436a17d4-20e8-4b30-8f57-1efba9e98ad9
+		summarizeBy: none
+		sourceColumn: r_squared
+		formatString: 0.0000
+
+	column unit
+		dataType: string
+		lineageTag: f52a2cd7-736c-4410-8237-db6795e256e7
+		summarizeBy: none
+		sourceColumn: unit
+
+	partition W4Regression = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\Users\Asus\cynaris-solutions-internship\week-04\outputs\exports\08_powerbi_regression.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Clean = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"model", "coefficient", "estimate", "p_value", "lower_95", "upper_95", "r_squared", "unit"}),
+					Typed = Table.TransformColumnTypes(Clean, {{"model", type text}, {"coefficient", type text}, {"estimate", type number}, {"p_value", type number}, {"lower_95", type number}, {"upper_95", type number}, {"r_squared", type number}, {"unit", type text}}, "en-US")
+				in
+					Typed

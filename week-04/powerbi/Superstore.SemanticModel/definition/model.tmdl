@@ -1,0 +1,32 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["TMDLView_Desktop","DaxQueryView_Desktop","DevMode"]
+
+annotation PBI_QueryOrder = ["DimProduct","DimCustomer","DimGeography","DimDate","FactSales"]
+
+ref table DimProduct
+ref table DimCustomer
+ref table DimGeography
+ref table DimDate
+ref table FactSales
+ref table W4Trend
+ref table W4Forecast
+ref table W4Future
+ref table W4KPI
+ref table W4Descriptive
+ref table W4Regression
+ref table W4Insights
+
+ref role 'Region Manager'
+
+ref cultureInfo en-US
+

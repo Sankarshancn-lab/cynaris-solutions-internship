@@ -1,0 +1,4 @@
+finding,observed_value,interpretation
+High revenue IQR flags,1167.0,Revenue above $498.93. Review high-value transaction lines. Statistical flags do not establish data errors.
+Revenue distribution asymmetry,12.97275234181623,Mean revenue: $229.86; median revenue: $54.49. Median and percentiles provide robust summaries.
+Zero discount concentration,4798.0,48.01% of transaction lines have no discount. This may reflect a distinct pricing regime.

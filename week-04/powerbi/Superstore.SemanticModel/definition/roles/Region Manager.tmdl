@@ -1,0 +1,14 @@
+role 'Region Manager'
+	modelPermission: read
+
+	tablePermission DimGeography = DimGeography[region] = "West"
+	tablePermission W4Trend = FALSE()
+	tablePermission W4Forecast = FALSE()
+	tablePermission W4Future = FALSE()
+	tablePermission W4KPI = FALSE()
+	tablePermission W4Descriptive = FALSE()
+	tablePermission W4Regression = FALSE()
+	tablePermission W4Insights = FALSE()
+
+	annotation PBI_Id = 2d056f0bb13d4120941b6e9fbdcfd19b
+

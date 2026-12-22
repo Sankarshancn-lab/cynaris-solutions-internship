@@ -1,0 +1,8 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+    "name": "008eaf2a9eb14bc0bdd4",
+    "displayName": "Revenue Forecast",
+    "displayOption": "FitToPage",
+    "width": 1280,
+    "height": 900
+}

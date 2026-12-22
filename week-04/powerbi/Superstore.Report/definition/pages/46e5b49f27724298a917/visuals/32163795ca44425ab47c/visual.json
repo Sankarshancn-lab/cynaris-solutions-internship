@@ -1,0 +1,117 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "32163795ca44425ab47c",
+    "position": {
+        "x": 24,
+        "y": 460,
+        "z": 1000,
+        "width": 1232,
+        "height": 285,
+        "tabOrder": 1000
+    },
+    "visual": {
+        "visualType": "tableEx",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Insights"
+                                        }
+                                    },
+                                    "Property": "insight"
+                                }
+                            },
+                            "queryRef": "W4Insights.insight",
+                            "nativeQueryRef": "Business hypothesis"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Insights"
+                                        }
+                                    },
+                                    "Property": "adjusted_p_value"
+                                }
+                            },
+                            "queryRef": "W4Insights.adjusted_p_value",
+                            "nativeQueryRef": "Adjusted p"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Insights"
+                                        }
+                                    },
+                                    "Property": "decision"
+                                }
+                            },
+                            "queryRef": "W4Insights.decision",
+                            "nativeQueryRef": "Conclusion"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Insights"
+                                        }
+                                    },
+                                    "Property": "summary"
+                                }
+                            },
+                            "queryRef": "W4Insights.summary",
+                            "nativeQueryRef": "Business interpretation"
+                        }
+                    ]
+                }
+            }
+        },
+        "visualContainerObjects": {
+            "title": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "text": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Hypothesis Test Conclusions - Holm Adjusted'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": false,
+        "objects": {
+            "values": [
+                {
+                    "properties": {
+                        "wordWrap": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}

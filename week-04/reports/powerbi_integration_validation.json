@@ -1,0 +1,22 @@
+{
+    "structural_validation": "PASS",
+    "new_tables": 7,
+    "new_measures": 14,
+    "total_pages": 6,
+    "page_names": [
+        "Executive Overview",
+        "Revenue Trends",
+        "Regional and Product Analysis",
+        "Product Details Tooltip",
+        "Revenue Forecast",
+        "Statistical Insights"
+    ],
+    "new_visuals": 13,
+    "total_visuals": 55,
+    "roles_restricted": 1,
+    "backup": "C:\\Users\\Asus\\AppData\\Local\\Temp\\week04_powerbi_backup_t_jfbtkv",
+    "powerbi_desktop_validation": "PENDING",
+    "native_analytics_configuration": "PENDING",
+    "rls_runtime_validation": "PENDING",
+    "visual_review": "PENDING"
+}

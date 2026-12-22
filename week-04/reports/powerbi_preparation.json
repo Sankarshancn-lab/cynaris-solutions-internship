@@ -1,0 +1,58 @@
+{
+    "project_copy": "PASS",
+    "week_03_preservation": "PASS",
+    "verified_files": 73,
+    "pages": [
+        {
+            "page": "Product Details Tooltip",
+            "folder": "11951c9567af5daab6fb",
+            "visual_count": 5,
+            "visual_types": {
+                "card": 5
+            }
+        },
+        {
+            "page": "Revenue Trends",
+            "folder": "231f3a99a5155464a670",
+            "visual_count": 13,
+            "visual_types": {
+                "slicer": 3,
+                "card": 4,
+                "textbox": 2,
+                "bookmarkNavigator": 1,
+                "clusteredColumnChart": 1,
+                "lineChart": 1,
+                "pageNavigator": 1
+            }
+        },
+        {
+            "page": "Regional and Product Analysis",
+            "folder": "451056f8fc6950bc9627",
+            "visual_count": 9,
+            "visual_types": {
+                "pageNavigator": 1,
+                "textbox": 2,
+                "clusteredBarChart": 2,
+                "slicer": 3,
+                "pivotTable": 1
+            }
+        },
+        {
+            "page": "Executive Overview",
+            "folder": "f372f774d9e9a430edea",
+            "visual_count": 15,
+            "visual_types": {
+                "slicer": 3,
+                "card": 7,
+                "textbox": 2,
+                "lineChart": 1,
+                "pageNavigator": 1,
+                "clusteredBarChart": 1
+            }
+        }
+    ],
+    "page_count": 4,
+    "visual_count": 42,
+    "desktop_validation": "PENDING",
+    "statistical_integration": "PENDING"
+}

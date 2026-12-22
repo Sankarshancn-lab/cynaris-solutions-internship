@@ -1,0 +1,131 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "459672d146ec4b6e92be",
+    "position": {
+        "x": 24,
+        "y": 765,
+        "z": 1000,
+        "width": 1232,
+        "height": 210,
+        "tabOrder": 1000
+    },
+    "visual": {
+        "visualType": "tableEx",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Descriptive"
+                                        }
+                                    },
+                                    "Property": "metric"
+                                }
+                            },
+                            "queryRef": "W4Descriptive.metric",
+                            "nativeQueryRef": "Metric"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Descriptive"
+                                        }
+                                    },
+                                    "Property": "mean"
+                                }
+                            },
+                            "queryRef": "W4Descriptive.mean",
+                            "nativeQueryRef": "Mean"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Descriptive"
+                                        }
+                                    },
+                                    "Property": "median"
+                                }
+                            },
+                            "queryRef": "W4Descriptive.median",
+                            "nativeQueryRef": "Median"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Descriptive"
+                                        }
+                                    },
+                                    "Property": "std"
+                                }
+                            },
+                            "queryRef": "W4Descriptive.std",
+                            "nativeQueryRef": "Standard deviation"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Descriptive"
+                                        }
+                                    },
+                                    "Property": "skewness"
+                                }
+                            },
+                            "queryRef": "W4Descriptive.skewness",
+                            "nativeQueryRef": "Skewness"
+                        }
+                    ]
+                }
+            }
+        },
+        "visualContainerObjects": {
+            "title": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "text": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Descriptive Statistics'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": false,
+        "objects": {
+            "values": [
+                {
+                    "properties": {
+                        "wordWrap": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}

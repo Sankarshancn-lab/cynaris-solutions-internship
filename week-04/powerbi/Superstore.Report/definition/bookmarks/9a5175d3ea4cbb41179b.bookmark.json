@@ -1,0 +1,33 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.3.0/schema.json",
+  "displayName": "YTD View",
+  "name": "9a5175d3ea4cbb41179b",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "c47359aa28225c2f817d",
+      "5d18a5b11ccb5af092cf"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "231f3a99a5155464a670",
+    "sections": {
+      "231f3a99a5155464a670": {
+        "visualContainers": {
+          "5d18a5b11ccb5af092cf": {
+            "singleVisual": {}
+          },
+          "c47359aa28225c2f817d": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

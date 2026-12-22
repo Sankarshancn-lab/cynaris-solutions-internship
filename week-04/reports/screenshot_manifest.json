@@ -1,0 +1,71 @@
+{
+    "selected_screenshots": 7,
+    "validated_screenshots": 7,
+    "original_files_preserved": true,
+    "validation": "PASS",
+    "files": [
+        {
+            "original_filename": "Screenshot 2026-12-23 003948.png",
+            "submission_filename": "W4_01_executive_overview.png",
+            "width": 1467,
+            "height": 800,
+            "file_size": 111083,
+            "sha256": "1f1d40db9a2cd9df58733b0e731bf0b4286820085cffa372c4b4202a85816c2c",
+            "validation": "PASS"
+        },
+        {
+            "original_filename": "Screenshot 2026-12-23 003955.png",
+            "submission_filename": "W4_02_revenue_trend_and_confidence_bounds.png",
+            "width": 1472,
+            "height": 806,
+            "file_size": 146835,
+            "sha256": "afc2af1f17dd6ba84daa362506dea426145d000f779ce0035b2290c84504bb62",
+            "validation": "PASS"
+        },
+        {
+            "original_filename": "Screenshot 2026-12-23 004003.png",
+            "submission_filename": "W4_03_regional_product_analysis.png",
+            "width": 1463,
+            "height": 782,
+            "file_size": 81840,
+            "sha256": "d87c80f20f6a0cfb749c016fd07cca775ef10c5eb4bf3d19f2d602158d74d47d",
+            "validation": "PASS"
+        },
+        {
+            "original_filename": "Screenshot 2026-12-23 004008.png",
+            "submission_filename": "W4_04_product_details_tooltip.png",
+            "width": 1467,
+            "height": 781,
+            "file_size": 98232,
+            "sha256": "508a1a0dfab651da6d5b534ca276358c0df09219da445256bb54878727aebc08",
+            "validation": "PASS"
+        },
+        {
+            "original_filename": "Screenshot 2026-12-23 004015.png",
+            "submission_filename": "W4_05_arima_revenue_forecast.png",
+            "width": 1481,
+            "height": 791,
+            "file_size": 97977,
+            "sha256": "7edd47a0dffd5033f189002c4459b672a177cd28ac913f8ec93ed8670c6e0f31",
+            "validation": "PASS"
+        },
+        {
+            "original_filename": "Screenshot 2026-12-23 004022.png",
+            "submission_filename": "W4_06_statistical_insights.png",
+            "width": 1460,
+            "height": 810,
+            "file_size": 110412,
+            "sha256": "b16680cc960386a157a9520fe96fecff01e76517c6567353143b4dfa696305a6",
+            "validation": "PASS"
+        },
+        {
+            "original_filename": "Screenshot 2026-12-23 005520.png",
+            "submission_filename": "W4_07_rls_global_data_restriction.png",
+            "width": 1917,
+            "height": 1026,
+            "file_size": 223187,
+            "sha256": "0805c309f62be1fc1ebf3be763700212c049fb968514fe05778a850a9200ef54",
+            "validation": "PASS"
+        }
+    ]
+}

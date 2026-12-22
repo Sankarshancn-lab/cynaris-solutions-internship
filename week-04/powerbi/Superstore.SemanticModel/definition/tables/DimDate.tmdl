@@ -1,0 +1,75 @@
+table DimDate
+	lineageTag: 3d2d9be1-dcad-4e3a-872f-14a55475080e
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 836c6a7c-0e88-4696-ad87-82c24a0fabb5
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		lineageTag: 994eebed-6a1d-4db2-9579-b63445a6fc0c
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Quarter
+		dataType: string
+		lineageTag: 04b26bfa-d09e-4f06-bd86-f9b0e9354cb2
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column Month
+		dataType: string
+		lineageTag: ff1c2d73-7047-463a-b406-6dd27ed298cd
+		summarizeBy: none
+		sourceColumn: Month
+
+	column MonthNumber
+		dataType: int64
+		lineageTag: f0e39775-cbcf-404d-b205-43b41ebf4820
+		summarizeBy: none
+		sourceColumn: MonthNumber
+
+	column YearMonth
+		dataType: string
+		lineageTag: c1d30d46-739e-4af5-a2be-987363156e13
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column YearMonthSort
+		dataType: int64
+		lineageTag: 237425e6-5591-47f2-a6ed-1e4183066bcb
+		summarizeBy: none
+		sourceColumn: YearMonthSort
+
+	column MonthStart = DATE(YEAR(DimDate[Date]), MONTH(DimDate[Date]), 1)
+		dataType: dateTime
+		formatString: MMM yyyy
+		lineageTag: db609aef-4b23-4208-b515-0b5b9bd3e0de
+		summarizeBy: none
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Asus\cynaris-solutions-internship\week-02-python-data-analysis\outputs\exports\clean_data.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"row_id", Int64.Type}, {"order_id", type text}, {"order_date", type date}, {"ship_date", type date}, {"ship_mode", type text}, {"customer_id", type text}, {"customer_name", type text}, {"segment", type text}, {"country", type text}, {"city", type text}, {"state", type text}, {"postal_code", type text}, {"region", type text}, {"product_id", type text}, {"category", type text}, {"sub_category", type text}, {"product_name", type text}, {"sales", type number}, {"quantity", Int64.Type}, {"discount", type number}, {"profit", type number}}, "en-US"),
+				    StartDate = Date.StartOfYear(List.Min(Typed[order_date])),
+				    EndDate = Date.EndOfYear(List.Max(Typed[order_date])),
+				    Dates = List.Dates(StartDate, Duration.Days(EndDate - StartDate) + 1, #duration(1, 0, 0, 0)),
+				    Calendar = Table.FromColumns({Dates}, {"Date"}),
+				    DateType = Table.TransformColumnTypes(Calendar, {{"Date", type date}}),
+				    Year = Table.AddColumn(DateType, "Year", each Date.Year([Date]), Int64.Type),
+				    Quarter = Table.AddColumn(Year, "Quarter", each "Q" & Text.From(Date.QuarterOfYear([Date])), type text),
+				    Month = Table.AddColumn(Quarter, "Month", each Date.MonthName([Date], "en-US"), type text),
+				    MonthNo = Table.AddColumn(Month, "MonthNumber", each Date.Month([Date]), Int64.Type),
+				    YearMonth = Table.AddColumn(MonthNo, "YearMonth", each Date.ToText([Date], "yyyy-MM"), type text),
+				    Result = Table.AddColumn(YearMonth, "YearMonthSort", each [Year] * 100 + [MonthNumber], Int64.Type)
+				in
+				    Result
+

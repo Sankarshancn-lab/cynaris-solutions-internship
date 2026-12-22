@@ -1,0 +1,61 @@
+table W4Insights
+	lineageTag: ad34fab2-dc53-475a-92ba-4bd7b856fc4b
+
+	column insight
+		dataType: string
+		lineageTag: 49931598-7355-47ff-90ca-d3089d89ea20
+		summarizeBy: none
+		sourceColumn: insight
+
+	column adjusted_p_value
+		dataType: double
+		lineageTag: 9c1cc503-bbc3-4eff-b439-9d864a137e20
+		summarizeBy: none
+		sourceColumn: adjusted_p_value
+		formatString: 0.000000
+
+	column effect_size
+		dataType: double
+		lineageTag: f4bbf34c-35f8-42ac-84f9-a08ae6b63390
+		summarizeBy: none
+		sourceColumn: effect_size
+		formatString: 0.0000
+
+	column decision
+		dataType: string
+		lineageTag: 7e205ce7-e7a1-450d-b6bd-a3a7d24205b2
+		summarizeBy: none
+		sourceColumn: decision
+
+	column summary
+		dataType: string
+		lineageTag: e36d9303-afba-4256-9870-d810f1460d3a
+		summarizeBy: none
+		sourceColumn: summary
+
+	measure 'W4 Discount P' = CALCULATE(SELECTEDVALUE(W4Insights[adjusted_p_value]), W4Insights[insight] = "Product discount and revenue")
+		formatString: 0.000000
+		lineageTag: 9fd0d9ce-5def-4fd1-92dc-e7c3eebece3d
+
+	measure 'W4 Region P' = CALCULATE(SELECTEDVALUE(W4Insights[adjusted_p_value]), W4Insights[insight] = "Regional Welch ANOVA")
+		formatString: 0.000000
+		lineageTag: fc28714c-71a6-436f-b022-707e04116e1b
+
+	measure 'W4 Peak P' = CALCULATE(SELECTEDVALUE(W4Insights[adjusted_p_value]), W4Insights[insight] = "Peak versus off-peak revenue")
+		formatString: 0.000000
+		lineageTag: beb6e249-3a67-4eda-a80f-498a4f3d62c4
+
+	measure 'W4 Category P' = CALCULATE(SELECTEDVALUE(W4Insights[adjusted_p_value]), W4Insights[insight] = "Category-region purchase association")
+		formatString: 0.000000
+		lineageTag: 79350c6a-86ba-45b7-9f34-f755c6e41cab
+
+	partition W4Insights = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\Users\Asus\cynaris-solutions-internship\week-04\outputs\exports\08_powerbi_insights.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Clean = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"insight", "adjusted_p_value", "effect_size", "decision", "summary"}),
+					Typed = Table.TransformColumnTypes(Clean, {{"insight", type text}, {"adjusted_p_value", type number}, {"effect_size", type number}, {"decision", type text}, {"summary", type text}}, "en-US")
+				in
+					Typed

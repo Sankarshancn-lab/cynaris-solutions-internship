@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "f8fdd92ff4a95e82b762",
+  "position": {
+    "x": 10,
+    "y": 10,
+    "width": 580,
+    "height": 85,
+    "z": 1000,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSales"
+                    }
+                  },
+                  "Property": "Top Product"
+                }
+              },
+              "queryRef": "FactSales.Top Product",
+              "nativeQueryRef": "Top Product"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+table W4KPI
+	lineageTag: 32ac82e5-c98b-463b-8478-88b6c1e3f83d
+
+	column metric
+		dataType: string
+		lineageTag: 3ded9e37-1786-46a5-a695-707670429929
+		summarizeBy: none
+		sourceColumn: metric
+
+	column estimate
+		dataType: double
+		lineageTag: 973d9a68-7111-49d9-b652-d6bce3f853a9
+		summarizeBy: none
+		sourceColumn: estimate
+		formatString: #,0.00
+
+	column lower_95
+		dataType: double
+		lineageTag: ad309766-7e7c-4710-a993-1ee2be04d698
+		summarizeBy: none
+		sourceColumn: lower_95
+		formatString: #,0.00
+
+	column upper_95
+		dataType: double
+		lineageTag: 4907abb0-c146-4653-8aaf-608dcaf7c6c1
+		summarizeBy: none
+		sourceColumn: upper_95
+		formatString: #,0.00
+
+	column unit
+		dataType: string
+		lineageTag: 5f971146-62c2-4495-b967-50d16833333b
+		summarizeBy: none
+		sourceColumn: unit
+
+	column method
+		dataType: string
+		lineageTag: 68b177d1-0926-4ac7-af82-526c38c8c9f7
+		summarizeBy: none
+		sourceColumn: method
+
+	partition W4KPI = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\Users\Asus\cynaris-solutions-internship\week-04\outputs\exports\02_kpi_confidence_intervals.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Clean = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"metric", "estimate", "lower_95", "upper_95", "unit", "method"}),
+					Typed = Table.TransformColumnTypes(Clean, {{"metric", type text}, {"estimate", type number}, {"lower_95", type number}, {"upper_95", type number}, {"unit", type text}, {"method", type text}}, "en-US")
+				in
+					Typed

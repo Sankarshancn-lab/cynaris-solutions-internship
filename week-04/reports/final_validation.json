@@ -1,0 +1,35 @@
+{
+    "artifact_validation": "PASS",
+    "ruff": "PASS",
+    "pytest": "PASS",
+    "artifacts": {
+        "notebooks": 7,
+        "figures": 8,
+        "csv_exports": 22,
+        "pbix_size": 823707,
+        "pbix_sha256": "698186132a9aa7baef986ba5d350bb6235b45370d996a83795f554114c76ecb2",
+        "screenshots": [
+            "W4_01_executive_overview.png",
+            "W4_02_revenue_trend_and_confidence_bounds.png",
+            "W4_03_regional_product_analysis.png",
+            "W4_04_product_details_tooltip.png",
+            "W4_05_arima_revenue_forecast.png",
+            "W4_06_statistical_insights.png",
+            "W4_07_rls_global_data_restriction.png"
+        ]
+    },
+    "submission_status": {
+        "pbix_reopened": true,
+        "full_monthly_chart": true,
+        "confidence_bounds_restored": true,
+        "reference_lines": true,
+        "rls_verified": true,
+        "visual_review": true,
+        "loom_url": "",
+        "service_url": "",
+        "service_blocker": "Publication not verified.",
+        "native_forecast": "Unavailable; Python ARIMA alternative implemented.",
+        "shaded_bands": "Native shaded bands unavailable; confidence and prediction bound lines used.",
+        "github_push": "Pending"
+    }
+}

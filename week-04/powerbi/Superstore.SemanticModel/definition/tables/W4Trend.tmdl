@@ -1,0 +1,75 @@
+table W4Trend
+	lineageTag: 5a4dd4ed-ba1b-4d50-ab9d-0905ebba4eae
+
+	column date
+		dataType: dateTime
+		lineageTag: 1fcbe0cd-8219-47df-913b-0bd211892fe6
+		summarizeBy: none
+		sourceColumn: date
+		formatString: yyyy-MM
+
+	column actual_revenue
+		dataType: double
+		lineageTag: b49ea459-e15c-4b8a-b56e-55b574d29fb9
+		summarizeBy: none
+		sourceColumn: actual_revenue
+		formatString: #,0.00
+
+	column estimated_revenue
+		dataType: double
+		lineageTag: d3840e51-e38b-42a9-a71d-d733f8c4f7fe
+		summarizeBy: none
+		sourceColumn: estimated_revenue
+		formatString: #,0.00
+
+	column lower_95
+		dataType: double
+		lineageTag: a2a3797a-0c27-40c9-81ed-f013c76b7faa
+		summarizeBy: none
+		sourceColumn: lower_95
+		formatString: #,0.00
+
+	column upper_95
+		dataType: double
+		lineageTag: 42c43a7c-bb2d-49ff-87b6-4b7bd8632ea5
+		summarizeBy: none
+		sourceColumn: upper_95
+		formatString: #,0.00
+
+	column trend_fitted_revenue
+		dataType: double
+		lineageTag: 9037633c-1291-4bf0-9a76-e8171282516b
+		summarizeBy: none
+		sourceColumn: trend_fitted_revenue
+		formatString: #,0.00
+
+	measure 'W4 Actual Revenue' = MAX(W4Trend[actual_revenue])
+		formatString: #,0.00
+		lineageTag: 4c7ae0c6-13cc-4140-9705-d9828f15bd77
+
+	measure 'W4 Estimated Revenue' = MAX(W4Trend[estimated_revenue])
+		formatString: #,0.00
+		lineageTag: 63d2387c-b878-4e0b-843d-abb22f5d876e
+
+	measure 'W4 Trend Lower' = MAX(W4Trend[lower_95])
+		formatString: #,0.00
+		lineageTag: 412b16e0-7878-4694-8c1d-30b74cd9d0f1
+
+	measure 'W4 Trend Upper' = MAX(W4Trend[upper_95])
+		formatString: #,0.00
+		lineageTag: 4b7901d8-1633-4426-b981-63cd763b9668
+
+	measure 'W4 OLS Revenue' = MAX(W4Trend[trend_fitted_revenue])
+		formatString: #,0.00
+		lineageTag: 692f6fa4-b15d-4062-aa13-80dfac102aef
+
+	partition W4Trend = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\Users\Asus\cynaris-solutions-internship\week-04\outputs\exports\08_powerbi_trend.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Clean = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"date", "actual_revenue", "estimated_revenue", "lower_95", "upper_95", "trend_fitted_revenue"}),
+					Typed = Table.TransformColumnTypes(Clean, {{"date", type date}, {"actual_revenue", type number}, {"estimated_revenue", type number}, {"lower_95", type number}, {"upper_95", type number}, {"trend_fitted_revenue", type number}}, "en-US")
+				in
+					Typed

@@ -1,0 +1,60 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "ff12bb8ce0c84024970b",
+    "position": {
+        "x": 24,
+        "y": 295,
+        "z": 1000,
+        "width": 296,
+        "height": 145,
+        "tabOrder": 1000
+    },
+    "visual": {
+        "visualType": "card",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "W4Insights"
+                                        }
+                                    },
+                                    "Property": "W4 Discount P"
+                                }
+                            },
+                            "queryRef": "W4Insights.W4 Discount P",
+                            "nativeQueryRef": "Adjusted p-value"
+                        }
+                    ]
+                }
+            }
+        },
+        "visualContainerObjects": {
+            "title": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "text": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Discount - Adjusted p'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": false
+    }
+}
