@@ -1,0 +1,20 @@
+{
+    "status": "PASS",
+    "months": 48,
+    "total_revenue": 2297200.86,
+    "total_profit": 286397.02,
+    "monthly_target": 50000.0,
+    "total_target": 2400000.0,
+    "months_meeting_target": 20,
+    "months_below_target": 28,
+    "target_assumption": "Illustrative monthly planning target. Not an actual company-approved target.",
+    "checks": {
+        "monthly_actuals": true,
+        "monthly_targets": true,
+        "complete_month_coverage": true,
+        "unique_month_keys": true,
+        "target_join": true,
+        "revenue_reconciliation": true,
+        "profit_reconciliation": true
+    }
+}

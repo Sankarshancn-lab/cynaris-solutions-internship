@@ -48,3 +48,12 @@ Thumbs.db
 
 # Local ZIP packages
 *.zip
+
+# Power BI local caches and temporary settings
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+**/.pbi/editorSettings.json
+**/~$*.xlsx
+
+# Temporary Power BI report backups
+/week-03-data-visualization-dashboards/reports/pbir_pages_backup/

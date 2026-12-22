@@ -1,0 +1,22 @@
+createOrReplace
+
+	ref table DimDate
+
+		column MonthStart = DATE(YEAR(DimDate[Date]), MONTH(DimDate[Date]), 1)
+			dataType: dateTime
+			formatString: MMM yyyy
+			summarizeBy: none
+
+	ref table FactSales
+
+		measure 'Revenue Prior YTD' = VAR Anchor = MAX(DimDate[Date]) VAR PriorDate = EDATE(Anchor, -12) RETURN CALCULATE([Total Revenue], FILTER(ALL(DimDate), DimDate[Date] >= DATE(YEAR(PriorDate), 1, 1) && DimDate[Date] <= PriorDate))
+			formatString: $#,##0.00
+
+		measure 'Revenue Prior MTD' = VAR Anchor = MAX(DimDate[Date]) VAR PriorDate = IF(Anchor = EOMONTH(Anchor, 0), EOMONTH(Anchor, -1), EDATE(Anchor, -1)) RETURN CALCULATE([Total Revenue], FILTER(ALL(DimDate), DimDate[Date] >= DATE(YEAR(PriorDate), MONTH(PriorDate), 1) && DimDate[Date] <= PriorDate))
+			formatString: $#,##0.00
+
+		measure 'YoY Growth' = DIVIDE([Revenue YTD] - [Revenue Prior YTD], [Revenue Prior YTD])
+			formatString: 0.00%
+
+		measure 'MoM Growth' = DIVIDE([Revenue MTD] - [Revenue Prior MTD], [Revenue Prior MTD])
+			formatString: 0.00%

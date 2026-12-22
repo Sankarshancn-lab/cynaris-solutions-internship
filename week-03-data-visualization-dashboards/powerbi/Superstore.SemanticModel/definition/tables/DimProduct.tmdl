@@ -1,0 +1,49 @@
+table DimProduct
+	lineageTag: 8b90dd87-03d5-4ef8-add5-f843b72cf040
+
+	column ProductKey
+		dataType: int64
+		lineageTag: 6e2bf3f7-41fc-49d5-8932-746fc53421e9
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column product_id
+		dataType: string
+		lineageTag: 129c5b53-ed78-4527-a0a6-a6aadfa9c728
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column product_name
+		dataType: string
+		lineageTag: 7a1d90c9-3ce0-4914-8315-9cbbedad4e1a
+		summarizeBy: none
+		sourceColumn: product_name
+
+	column category
+		dataType: string
+		lineageTag: 2d176735-1c6f-41e0-89f1-4fc68fdaaaa2
+		summarizeBy: none
+		sourceColumn: category
+
+	column sub_category
+		dataType: string
+		lineageTag: a8555e6b-5163-480d-9964-1f9cc13accd0
+		summarizeBy: none
+		sourceColumn: sub_category
+
+	partition DimProduct = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Asus\cynaris-solutions-internship\week-02-python-data-analysis\outputs\exports\clean_data.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"row_id", Int64.Type}, {"order_id", type text}, {"order_date", type date}, {"ship_date", type date}, {"ship_mode", type text}, {"customer_id", type text}, {"customer_name", type text}, {"segment", type text}, {"country", type text}, {"city", type text}, {"state", type text}, {"postal_code", type text}, {"region", type text}, {"product_id", type text}, {"category", type text}, {"sub_category", type text}, {"product_name", type text}, {"sales", type number}, {"quantity", Int64.Type}, {"discount", type number}, {"profit", type number}}, "en-US"),
+				    Selected = Table.SelectColumns(Typed, {"product_id", "product_name", "category", "sub_category"}),
+				    UniqueRows = Table.Distinct(Selected),
+				    Sorted = Table.Sort(UniqueRows, {{"product_id", Order.Ascending}, {"product_name", Order.Ascending}, {"category", Order.Ascending}, {"sub_category", Order.Ascending}}),
+				    Result = Table.AddIndexColumn(Sorted, "ProductKey", 1, 1, Int64.Type)
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,55 @@
+table DimGeography
+	lineageTag: 10cb3b9a-af2a-4186-9852-7a7b43dfc83d
+
+	column GeographyKey
+		dataType: int64
+		lineageTag: e52c12db-3bd1-4d1b-8a3a-b701aa0a600e
+		summarizeBy: none
+		sourceColumn: GeographyKey
+
+	column country
+		dataType: string
+		lineageTag: 95a74b06-17dc-45b8-9763-e69523b668c0
+		summarizeBy: none
+		sourceColumn: country
+
+	column region
+		dataType: string
+		lineageTag: f181fe51-57d7-4966-a45b-825c44f934a2
+		summarizeBy: none
+		sourceColumn: region
+
+	column state
+		dataType: string
+		lineageTag: 13c129d9-e646-4ec2-8978-757b83707fed
+		summarizeBy: none
+		sourceColumn: state
+
+	column city
+		dataType: string
+		lineageTag: 43621465-4bac-4e14-9033-325aedcad20b
+		summarizeBy: none
+		sourceColumn: city
+
+	column postal_code
+		dataType: string
+		lineageTag: 26f8544e-ff18-4fb7-8ccc-ece9d2195aca
+		summarizeBy: none
+		sourceColumn: postal_code
+
+	partition DimGeography = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Asus\cynaris-solutions-internship\week-02-python-data-analysis\outputs\exports\clean_data.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"row_id", Int64.Type}, {"order_id", type text}, {"order_date", type date}, {"ship_date", type date}, {"ship_mode", type text}, {"customer_id", type text}, {"customer_name", type text}, {"segment", type text}, {"country", type text}, {"city", type text}, {"state", type text}, {"postal_code", type text}, {"region", type text}, {"product_id", type text}, {"category", type text}, {"sub_category", type text}, {"product_name", type text}, {"sales", type number}, {"quantity", Int64.Type}, {"discount", type number}, {"profit", type number}}, "en-US"),
+				    Selected = Table.SelectColumns(Typed, {"country", "region", "state", "city", "postal_code"}),
+				    UniqueRows = Table.Distinct(Selected),
+				    Sorted = Table.Sort(UniqueRows, {{"country", Order.Ascending}, {"region", Order.Ascending}, {"state", Order.Ascending}, {"city", Order.Ascending}, {"postal_code", Order.Ascending}}),
+				    Result = Table.AddIndexColumn(Sorted, "GeographyKey", 1, 1, Int64.Type)
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

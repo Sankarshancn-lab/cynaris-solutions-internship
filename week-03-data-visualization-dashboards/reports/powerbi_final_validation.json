@@ -1,0 +1,42 @@
+{
+  "checks": {
+    "required_tables": true,
+    "four_relationships": true,
+    "sixteen_measures": true,
+    "corrected_measures": true,
+    "monthly_date_column": true,
+    "regional_security": true,
+    "four_report_pages": true,
+    "tooltip_page": true,
+    "visual_bounds": true,
+    "page_navigators": true,
+    "bookmark_navigator": true,
+    "year_quarter_region_slicers": true,
+    "drilldown_matrix": true,
+    "mtd_ytd_bookmarks": true,
+    "theme_file": true,
+    "pbip_file": true,
+    "pbix_file": true
+  },
+  "visual_counts": {
+    "slicer": 9,
+    "card": 16,
+    "textbox": 6,
+    "lineChart": 2,
+    "pageNavigator": 3,
+    "clusteredBarChart": 3,
+    "bookmarkNavigator": 1,
+    "clusteredColumnChart": 1,
+    "pivotTable": 1
+  },
+  "total_visuals": 42,
+  "pbix_size_bytes": 743035,
+  "validation_scope": "Structural validation only",
+  "manual_runtime_checks": [
+    "Bookmark switching",
+    "Page navigation",
+    "Product tooltip hover",
+    "PBIX reopen verification"
+  ],
+  "online_publishing": "Not verified"
+}

@@ -1,0 +1,46 @@
+{
+  "source_rows": 9994,
+  "source_revenue": 2297200.86,
+  "source_profit": 286397.02,
+  "dashboard": {
+    "native_pivot_table": true,
+    "native_pivot_chart": true,
+    "year_slicer": true,
+    "quarter_slicer": true,
+    "pivot_revenue": 2297200.86,
+    "pivot_revenue_reconciliation": true
+  },
+  "scenario_model": {
+    "native_scenario_count": 3,
+    "scenario_summary_created": true,
+    "scenario_chart_created": true,
+    "scenario_reconciliation": true,
+    "estimated_gross_revenue": 2863935.04,
+    "scenarios": [
+      {
+        "scenario": "Low Discount - 5%",
+        "discount": 0.05,
+        "expected_revenue": 2720738.29,
+        "excel_revenue": 2720738.29,
+        "status": "PASS"
+      },
+      {
+        "scenario": "Base Discount - 10%",
+        "discount": 0.1,
+        "expected_revenue": 2577541.54,
+        "excel_revenue": 2577541.54,
+        "status": "PASS"
+      },
+      {
+        "scenario": "High Discount - 15%",
+        "discount": 0.15,
+        "expected_revenue": 2434344.78,
+        "excel_revenue": 2434344.78,
+        "status": "PASS"
+      }
+    ]
+  },
+  "workbook": "Superstore_Excel_Analysis.xlsx",
+  "workbook_size_bytes": 2523748,
+  "status": "PASS"
+}

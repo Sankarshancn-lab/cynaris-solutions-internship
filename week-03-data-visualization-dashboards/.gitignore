@@ -1,0 +1,19 @@
+# Python temporary files
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+
+# Power BI local cache and settings
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+
+# Temporary report backups
+reports/pbir_pages_backup/
+
+# Excel temporary lock files
+~$*.xlsx
+
+# Temporary files
+*.tmp
+*.bak

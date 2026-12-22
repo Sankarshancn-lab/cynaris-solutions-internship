@@ -1,0 +1,7 @@
+role 'Region Manager'
+	modelPermission: read
+
+	tablePermission DimGeography = DimGeography[region] = "West"
+
+	annotation PBI_Id = 2d056f0bb13d4120941b6e9fbdcfd19b
+

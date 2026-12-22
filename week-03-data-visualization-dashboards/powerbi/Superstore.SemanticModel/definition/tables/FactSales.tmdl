@@ -1,0 +1,162 @@
+table FactSales
+	lineageTag: e9139251-c559-48b2-a537-c5d44b847798
+
+	measure 'Total Revenue' = SUM(FactSales[sales])
+		formatString: $#,##0.00
+		lineageTag: 9e74dc97-e1f6-470c-993d-33b7c7ed9b14
+
+	measure 'Total Profit' = SUM(FactSales[profit])
+		formatString: $#,##0.00
+		lineageTag: 2de6ef07-ea69-4edf-a07d-07139c7563b7
+
+	measure 'Total Orders' = DISTINCTCOUNT(FactSales[order_id])
+		formatString: #,##0
+		lineageTag: 37a8c68a-79ef-4872-a830-32ab073eaeb9
+
+	measure 'Total Quantity' = SUM(FactSales[quantity])
+		formatString: #,##0
+		lineageTag: 4d1bbe4a-7e48-4872-8583-f18291d1ba21
+
+	measure 'Average Order Value' = DIVIDE([Total Revenue], [Total Orders])
+		formatString: $#,##0.00
+		lineageTag: 41971448-2fcb-4e67-8408-5b4befbbbe00
+
+	measure 'Profit Margin' = DIVIDE([Total Profit], [Total Revenue])
+		formatString: 0.00%
+		lineageTag: d9c3d921-7199-4cb3-9777-1d9a6f30129b
+
+	measure 'Revenue SPLY' = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(DimDate[Date]))
+		formatString: $#,##0.00
+		lineageTag: abe1eac8-c2ba-454a-b2da-177233c4e230
+
+	measure 'Revenue Previous Month' = CALCULATE([Total Revenue], DATEADD(DimDate[Date], -1, MONTH))
+		formatString: $#,##0.00
+		lineageTag: 4a03d85d-2110-4f83-a775-4c724dc88516
+
+	measure 'YoY Growth' = DIVIDE([Revenue YTD] - [Revenue Prior YTD], [Revenue Prior YTD])
+		formatString: 0.00%
+		lineageTag: c6cf0c25-1aea-43de-b070-e014b3ce98e7
+
+	measure 'MoM Growth' = DIVIDE([Revenue MTD] - [Revenue Prior MTD], [Revenue Prior MTD])
+		formatString: 0.00%
+		lineageTag: 80184bdc-66d4-40ae-a80b-5a167b7eaf9e
+
+	measure 'Revenue MTD' = TOTALMTD([Total Revenue], DimDate[Date])
+		formatString: $#,##0.00
+		lineageTag: db3356bb-39c9-439f-ab14-5afdcbbb9f59
+
+	measure 'Revenue QTD' = TOTALQTD([Total Revenue], DimDate[Date])
+		formatString: $#,##0.00
+		lineageTag: b0865fce-5826-4d71-8fe3-0243e6b862f2
+
+	measure 'Revenue YTD' = TOTALYTD([Total Revenue], DimDate[Date])
+		formatString: $#,##0.00
+		lineageTag: e75e4d51-b993-437e-a541-dd76e7b419f4
+
+	measure 'Top Product' = CONCATENATEX(TOPN(1, FILTER(VALUES(DimProduct[product_name]), NOT ISBLANK([Total Revenue])), [Total Revenue], DESC, DimProduct[product_name], ASC), DimProduct[product_name], ", ")
+		lineageTag: 16b0d1c1-a1fc-4914-a2c0-eecc0956041a
+
+	measure 'Revenue Prior YTD' = VAR Anchor = MAX(DimDate[Date]) VAR PriorDate = EDATE(Anchor, -12) RETURN CALCULATE([Total Revenue], FILTER(ALL(DimDate), DimDate[Date] >= DATE(YEAR(PriorDate), 1, 1) && DimDate[Date] <= PriorDate))
+		formatString: $#,##0.00
+		lineageTag: 4c3d643f-00df-478d-9ed8-416d154c8e9b
+
+	measure 'Revenue Prior MTD' = VAR Anchor = MAX(DimDate[Date]) VAR PriorDate = IF(Anchor = EOMONTH(Anchor, 0), EOMONTH(Anchor, -1), EDATE(Anchor, -1)) RETURN CALCULATE([Total Revenue], FILTER(ALL(DimDate), DimDate[Date] >= DATE(YEAR(PriorDate), MONTH(PriorDate), 1) && DimDate[Date] <= PriorDate))
+		formatString: $#,##0.00
+		lineageTag: 60920877-fee1-49d8-8bbc-12f80b9947e9
+
+	column row_id
+		dataType: int64
+		lineageTag: ece51b6b-57ff-4385-ae72-37198c50762b
+		summarizeBy: none
+		sourceColumn: row_id
+
+	column order_id
+		dataType: string
+		lineageTag: 69d6b94b-14a2-4737-a939-5c00dbea6f70
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column order_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 69a11d2c-8179-4136-b81b-efd42dcbc9f9
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ship_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 3ac233cf-2d34-4d16-9117-b5c5255d41dd
+		summarizeBy: none
+		sourceColumn: ship_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ship_mode
+		dataType: string
+		lineageTag: 454ab92c-f894-42db-8f44-b970eea2db35
+		summarizeBy: none
+		sourceColumn: ship_mode
+
+	column ProductKey
+		dataType: int64
+		lineageTag: 2306da61-7989-4046-8563-d3ce44fd4dfc
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column CustomerKey
+		dataType: int64
+		lineageTag: 46898929-039c-4b3a-9c91-94645b64963d
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column GeographyKey
+		dataType: int64
+		lineageTag: 8a8fa9a6-d786-42e9-959f-2cd01f063bc3
+		summarizeBy: none
+		sourceColumn: GeographyKey
+
+	column sales
+		dataType: double
+		lineageTag: fe78833c-d047-4fe2-b74f-aa9eaf778e19
+		summarizeBy: none
+		sourceColumn: sales
+
+	column quantity
+		dataType: int64
+		lineageTag: 524b131f-cda4-4998-8755-963a962edce4
+		summarizeBy: none
+		sourceColumn: quantity
+
+	column discount
+		dataType: double
+		lineageTag: 7b190654-7a08-474b-a69e-6a2f3546db1d
+		summarizeBy: none
+		sourceColumn: discount
+
+	column profit
+		dataType: double
+		lineageTag: b702eb29-bb4c-4387-ae51-06c8e9b1bf6a
+		summarizeBy: none
+		sourceColumn: profit
+
+	partition FactSales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Asus\cynaris-solutions-internship\week-02-python-data-analysis\outputs\exports\clean_data.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"row_id", Int64.Type}, {"order_id", type text}, {"order_date", type date}, {"ship_date", type date}, {"ship_mode", type text}, {"customer_id", type text}, {"customer_name", type text}, {"segment", type text}, {"country", type text}, {"city", type text}, {"state", type text}, {"postal_code", type text}, {"region", type text}, {"product_id", type text}, {"category", type text}, {"sub_category", type text}, {"product_name", type text}, {"sales", type number}, {"quantity", Int64.Type}, {"discount", type number}, {"profit", type number}}, "en-US"),
+				    Merge0 = Table.NestedJoin(Typed, {"product_id", "product_name", "category", "sub_category"}, DimProduct, {"product_id", "product_name", "category", "sub_category"}, "Lookup", JoinKind.LeftOuter),
+				    Expand0 = Table.ExpandTableColumn(Merge0, "Lookup", {"ProductKey"}, {"ProductKey"}),
+				    Merge1 = Table.NestedJoin(Expand0, {"customer_id", "customer_name", "segment"}, DimCustomer, {"customer_id", "customer_name", "segment"}, "Lookup", JoinKind.LeftOuter),
+				    Expand1 = Table.ExpandTableColumn(Merge1, "Lookup", {"CustomerKey"}, {"CustomerKey"}),
+				    Merge2 = Table.NestedJoin(Expand1, {"country", "region", "state", "city", "postal_code"}, DimGeography, {"country", "region", "state", "city", "postal_code"}, "Lookup", JoinKind.LeftOuter),
+				    Expand2 = Table.ExpandTableColumn(Merge2, "Lookup", {"GeographyKey"}, {"GeographyKey"}),
+				    Selected = Table.SelectColumns(Expand2, {"row_id", "order_id", "order_date", "ship_date", "ship_mode", "ProductKey", "CustomerKey", "GeographyKey", "sales", "quantity", "discount", "profit"}),
+				    Result = if Table.RowCount(Selected) <> Table.RowCount(Typed) then error "Fact row count reconciliation failed" else if Table.RowCount(Table.SelectRows(Selected, each [ProductKey] = null or [CustomerKey] = null or [GeographyKey] = null)) > 0 then error "Missing dimension keys" else Selected
+				in
+				    Result
+

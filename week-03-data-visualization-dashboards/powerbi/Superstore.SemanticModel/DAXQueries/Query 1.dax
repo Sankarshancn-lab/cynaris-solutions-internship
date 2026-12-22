@@ -1,0 +1,10 @@
+EVALUATE
+ROW(
+    "Reporting Date", MAX(DimDate[Date]),
+    "Revenue YTD", [Revenue YTD],
+    "Prior Year YTD", [Revenue Prior YTD],
+    "YoY Growth %", ROUND([YoY Growth] * 100, 2),
+    "Revenue MTD", [Revenue MTD],
+    "Prior Month MTD", [Revenue Prior MTD],
+    "MoM Growth %", ROUND([MoM Growth] * 100, 2)
+)
