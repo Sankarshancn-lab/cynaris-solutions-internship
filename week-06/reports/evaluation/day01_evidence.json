@@ -1,0 +1,12 @@
+{
+  "checked_utc": "2026-12-23 19:13 UTC",
+  "baseline": "baseline_20261223T185825622877Z.jsonl",
+  "baseline_sha256": "f17ed4b93ac4b4fa777f0ad125bae11b75ebed7e372c6ed42669732aeea48423",
+  "model_rerun": false,
+  "sha256": {
+    "README.md": "b7797cd2528f33ee1420bb8596c88e2ab4bb353281bbb0ef652c70822f035d81",
+    "screenshots/day_01/W6D1_01_environment_validation.png": "ef9899a7d7f1be6ce4e3f85575a7e900a01af379e6beb3a8746007e65acbaf24",
+    "screenshots/day_01/W6D1_02_natural_language_sql.png": "7c5c6d80037fa90e0f64aee9e4a6872bab99dc7bb80be8c0098c3ef058f8a5fd",
+    "screenshots/day_01/W6D1_03_baseline_evaluation.png": "d8f0ae1faa548a04854d0f2fa3e9f74b980d02b4f8a5c8f66a6cef14371e5193"
+  }
+}
