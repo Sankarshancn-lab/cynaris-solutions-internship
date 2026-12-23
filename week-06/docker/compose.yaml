@@ -1,0 +1,17 @@
+services:
+  superset:
+    image: apache/superset:6.1.0
+    ports:
+      - "127.0.0.1:8088:8088"
+    environment:
+      SUPERSET_SECRET_KEY: ${P74_KEY:?Missing secret key}
+      SUPERSET_HOME: /app/superset_home
+      FLASK_APP: "superset.app:create_app()"
+      SERVER_WORKER_AMOUNT: "1"
+      SUPERSET_LOAD_EXAMPLES: "no"
+    volumes:
+      - metadata:/app/superset_home
+    mem_limit: 2g
+
+volumes:
+  metadata:

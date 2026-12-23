@@ -1,0 +1,171 @@
+{
+  "dashboard_id": 1,
+  "dataset": 1,
+  "chart_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "all": {
+    "Revenue": {
+      "1": 2297200.8603
+    },
+    "Profit": {
+      "1": 286397.0217
+    },
+    "Orders": {
+      "1": 5009.0
+    },
+    "Customers": {
+      "1": 793.0
+    },
+    "Avg. order": {
+      "1": 458.6146656618088
+    },
+    "Profit margin": {
+      "1": 0.12467217240315605
+    },
+    "Monthly revenue": {
+      "2014-11": 78628.7167,
+      "2017-02": 20301.1334,
+      "2016-08": 31115.3743,
+      "2014-12": 69545.6205,
+      "2014-02": 4519.892,
+      "2014-06": 34595.1276,
+      "2017-12": 83829.3188,
+      "2014-08": 27909.4685,
+      "2015-10": 31404.9235,
+      "2017-03": 58872.3528,
+      "2017-01": 43971.374,
+      "2015-08": 36898.3322,
+      "2014-04": 28295.345,
+      "2014-07": 33946.393,
+      "2016-07": 39261.963,
+      "2017-07": 45264.416,
+      "2016-12": 96999.043,
+      "2017-09": 87866.652,
+      "2017-08": 63120.888,
+      "2014-05": 23648.287,
+      "2014-10": 31453.393,
+      "2014-03": 55691.009,
+      "2015-02": 11951.411,
+      "2015-11": 75972.5635,
+      "2016-06": 40344.534,
+      "2015-06": 24797.292,
+      "2016-04": 38750.039,
+      "2016-01": 18542.491,
+      "2017-06": 52981.7257,
+      "2017-05": 44261.1102,
+      "2015-01": 18174.0756,
+      "2015-12": 74919.5212,
+      "2016-02": 22978.815,
+      "2014-09": 81777.3508,
+      "2017-04": 36521.5361,
+      "2017-10": 77776.9232,
+      "2016-05": 56987.728,
+      "2015-07": 28765.325,
+      "2016-03": 51715.875,
+      "2016-09": 73410.0249,
+      "2016-10": 59687.745,
+      "2015-05": 30131.6865,
+      "2015-04": 34195.2085,
+      "2015-09": 64595.918,
+      "2016-11": 79411.9658,
+      "2017-11": 118447.825,
+      "2014-01": 14236.895,
+      "2015-03": 38726.252
+    },
+    "Revenue by region": {
+      "West": 725457.8245,
+      "East": 678781.24,
+      "Central": 501239.8908,
+      "South": 391721.905
+    },
+    "Category revenue share": {
+      "Technology": 836154.033,
+      "Furniture": 741999.7953,
+      "Office Supplies": 719047.032
+    },
+    "Revenue by segment": {
+      "Consumer": 1161401.345,
+      "Corporate": 706146.3668,
+      "Home Office": 429653.1485
+    },
+    "Profit by subcategory": {
+      "Copiers": 55617.8249,
+      "Phones": 44515.7306,
+      "Accessories": 41936.6357,
+      "Paper": 34053.5693,
+      "Binders": 30221.7633,
+      "Chairs": 26590.1663,
+      "Storage": 21278.8264,
+      "Appliances": 18138.0054,
+      "Furnishings": 13059.1436,
+      "Envelopes": 6964.1767,
+      "Art": 6527.787,
+      "Labels": 5546.254,
+      "Machines": 3384.7569,
+      "Fasteners": 949.5182,
+      "Supplies": -1189.0995,
+      "Bookcases": -3472.556,
+      "Tables": -17725.4811
+    },
+    "Products ranked by revenue": {
+      "Canon imageCLASS 2200 Advanced Copier": 61599.824,
+      "Fellowes PB500 Electric Punch Plastic Comb Binding Machine with Manual Bind": 27453.384,
+      "Cisco TelePresence System EX90 Videoconferencing Unit": 22638.48,
+      "HON 5400 Series Task Chairs for Big and Tall": 21870.576,
+      "GBC DocuBind TL300 Electric Binding System": 19823.479,
+      "GBC Ibimaster 500 Manual ProClick Binding System": 19024.5,
+      "Hewlett Packard LaserJet 3310 Copier": 18839.686,
+      "HP Designjet T520 Inkjet Large Format Printer - 24\" Color": 18374.895,
+      "GBC DocuBind P400 Electric Binding System": 17965.068,
+      "High Speed Automatic Electric Letter Opener": 17030.312
+    }
+  },
+  "west_technology_consumer_2017": {
+    "Revenue": {
+      "1": 39726.322
+    },
+    "Profit": {
+      "1": 11512.2147
+    },
+    "Orders": {
+      "1": 77.0
+    },
+    "Customers": {
+      "1": 72.0
+    },
+    "Avg. order": {
+      "1": 515.9262597402598
+    },
+    "Profit margin": {
+      "1": 0.289788083074995
+    }
+  },
+  "native_filters": [
+    "Order Date",
+    "Region",
+    "Category",
+    "Segment"
+  ],
+  "browser_review": {
+    "west_filter": true,
+    "west_revenue": 725457.82,
+    "visible_titles": 12,
+    "visible_warning_icons": 0
+  },
+  "export": {
+    "charts": 12,
+    "sha256": "fa372a88a671102077ba8b7f230663a40fc8b619f7af5e2575b2c767fdd15bbf"
+  }
+}

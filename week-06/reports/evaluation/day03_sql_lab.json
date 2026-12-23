@@ -1,0 +1,15 @@
+{
+  "database_id": 1,
+  "dataset_id": 1,
+  "metrics": {
+    "line_count": 9994,
+    "orders": 5009,
+    "customers": 793,
+    "units": 37873,
+    "revenue": 2297200.86,
+    "profit": 286397.02,
+    "aov": 458.61
+  },
+  "source_sha256": "305ea69ecac6af8c53750f4862f9a6ff6bcb325ce42be9133f290e115bb42b23",
+  "verified_at": "2026-12-24T01:43:04.270464+05:30"
+}
