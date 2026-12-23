@@ -1,0 +1,24 @@
+{
+  "collection": "w6-domain-24d6ecea44e19447",
+  "chromadb": "0.6.3",
+  "retrieval": "normalized binary word vectors",
+  "validated_examples": 6,
+  "self_retrieval": 6,
+  "probe": "Show profit per order",
+  "retrieved": [
+    {
+      "question": "What is profit per distinct order?",
+      "sql": "SELECT SUM(profit) / NULLIF(COUNT(DISTINCT order_id), 0) FROM order_items"
+    },
+    {
+      "question": "How many customers bought at least three units on a line?",
+      "sql": "SELECT COUNT(DISTINCT customer_id) FROM order_items WHERE quantity >= 3"
+    }
+  ],
+  "notes": [
+    "One row is an order line. Multiple lines can share order_id.",
+    "Revenue means sales. Order-level averages divide the sum of the metric by distinct orders. AVG(sales) is the mean line value.",
+    "Count distinct customer_id for buyers. Quantity represents units."
+  ],
+  "model_evaluation": "pending"
+}

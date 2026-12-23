@@ -1,0 +1,19 @@
+{
+  "verified": "2026-12-23T19:35:47.528640+00:00",
+  "baseline_accuracy": 90,
+  "trained_accuracy": 100,
+  "improvement_percentage_points": 10,
+  "questions": 10,
+  "training_examples": 6,
+  "screenshots": 2,
+  "files": {
+    "reports/evaluation/baseline_20261223T185825622877Z.jsonl": "f17ed4b93ac4b4fa777f0ad125bae11b75ebed7e372c6ed42669732aeea48423",
+    "scripts/train_day02.py": "9e8216324bf8c14cbc7890b02bbcf19d779024c591036fab4ffffe7b48e101d9",
+    "scripts/evaluate_day02.py": "4ff10e696374072330cd9e41a5d6f48d2a705bd294410c7d8e980d8fe7d301aa",
+    "reports/evaluation/retrieval_24d6ecea44e19447.json": "117df188182a3c405e9a6c12df3973c393629aeaddeb45254a1d07caa51311e9",
+    "reports/evaluation/trained_24d6ecea44e19447.jsonl": "c9ed1e221b6439be76373b7b9d37f8fca11a63dc7da88ba2448064a3067533bd",
+    "docs/day02.md": "ee34ca15d49e36fefc77fe3fce804db809d56840d1d3dd746292f68bf64d2ac3",
+    "screenshots/day_02/W6D2_01_training_validation.png": "773137bc1b4925342ed7650672f1e4ac39ccd4edf19dd502df7f340b966c6412",
+    "screenshots/day_02/W6D2_02_accuracy_comparison.png": "b371ebf8851a3d85d5740bd4ae27f9fd4beb5666c796269dd3504f39fb004cd7"
+  }
+}
