@@ -1,0 +1,19 @@
+{
+    "source_rows": 9994,
+    "source_columns": 21,
+    "full_duplicates": 0,
+    "business_duplicates": 1,
+    "eight_column_duplicates": 575,
+    "distinct_combinations": 9419,
+    "repeated_groups": 444,
+    "rows_in_repeated_groups": 1019,
+    "candidate_row_ids": [
+        3406,
+        3407
+    ],
+    "hypothetical_revenue_change": -281.372,
+    "hypothetical_profit_change": 12.0588,
+    "records_removed": 0,
+    "decision": "Retain both records pending source confirmation.",
+    "source_sha256": "69ee4e046fd0d464acf4be00645907d7daae2dba7a15530ab03daa2524602fca"
+}

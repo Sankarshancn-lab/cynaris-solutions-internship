@@ -1,0 +1,11 @@
+{
+    "benchmark_trials": 180,
+    "configurations": 36,
+    "benchmark_statistics": "PASS",
+    "polars_eager": "PASS",
+    "polars_lazy": "PASS",
+    "duckdb_polars_reconciliation": "PASS",
+    "executed_evidence_notebooks": 2,
+    "source_preservation": "PASS",
+    "visual_review": "PENDING"
+}

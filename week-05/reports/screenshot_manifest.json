@@ -1,0 +1,79 @@
+{
+    "images_verified": 9,
+    "automated_integrity": "PASS",
+    "manual_visual_review": "PENDING",
+    "images": [
+        {
+            "file": "screenshots/W5D1_01_reconciliation.png",
+            "width": 1550,
+            "height": 980,
+            "bytes": 85071,
+            "sha256": "d90f1fe0daa47999791c3c8349179c00e12a52668a3220cf44cb99bed5bff3ca",
+            "image_integrity": "PASS"
+        },
+        {
+            "file": "screenshots/W5D2_01_sweetviz.png",
+            "width": 1550,
+            "height": 980,
+            "bytes": 107784,
+            "sha256": "9d10ebb02396752e4a3699560104c09bbc1970c8ba031c6567dfd7f8f23aef88",
+            "image_integrity": "PASS"
+        },
+        {
+            "file": "screenshots/W5D2_02_autoviz.jpg",
+            "width": 2400,
+            "height": 2460,
+            "bytes": 418287,
+            "sha256": "0b8dfc146dbc1f56451be096ae9668725446c0548f3bbf39c0d96d9b19ca2f95",
+            "image_integrity": "PASS"
+        },
+        {
+            "file": "outputs/figures/w5d3_w5d4_performance.png",
+            "width": 3260,
+            "height": 1100,
+            "bytes": 125731,
+            "sha256": "75c394eeb91aa42ae66224dc3879af6cb6629731443099b5b08bc26add4eda5c",
+            "image_integrity": "PASS"
+        },
+        {
+            "file": "screenshots/W5D5_01_sweetviz.png",
+            "width": 1550,
+            "height": 1000,
+            "bytes": 96069,
+            "sha256": "448f6e36b8f9a701bfea06fda919bb3f2649b6c4c9b89351ad528872ee24a8c6",
+            "image_integrity": "PASS"
+        },
+        {
+            "file": "outputs/figures/day05/01_top_industries.png",
+            "width": 2155,
+            "height": 1154,
+            "bytes": 76304,
+            "sha256": "843e2f1fef56fd5fce888555d4dc0fbbf691023dd80e294f06b40c5738011e74",
+            "image_integrity": "PASS"
+        },
+        {
+            "file": "outputs/figures/day05/02_cumulative_representation.png",
+            "width": 1810,
+            "height": 1129,
+            "bytes": 80642,
+            "sha256": "e2b4c21881619a2d35dc61c6af4f84f790d852972cc6ac0e8060afde4eafe3ac",
+            "image_integrity": "PASS"
+        },
+        {
+            "file": "outputs/figures/day05/03_series_distribution.png",
+            "width": 1392,
+            "height": 844,
+            "bytes": 30616,
+            "sha256": "c12ebb420ef119b061c8d0e46c6ff8040d7614dcb803504735732509e9b261b6",
+            "image_integrity": "PASS"
+        },
+        {
+            "file": "outputs/figures/day05/04_industry_concentration.png",
+            "width": 1531,
+            "height": 983,
+            "bytes": 47448,
+            "sha256": "473793d367dfe0fec5d6b87ed3ea101f2d8cf0358023cf9119dcd27b9a70e6d1",
+            "image_integrity": "PASS"
+        }
+    ]
+}

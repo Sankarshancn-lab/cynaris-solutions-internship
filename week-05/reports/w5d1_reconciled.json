@@ -1,0 +1,14 @@
+{
+  "first_pass": "9/10",
+  "assisted_retry": "Q08 PASS",
+  "resolved_across_attempts": 10,
+  "model": "qwen2.5-coder:3b",
+  "expected_aov": 458.61466566180883,
+  "retry_aov": 458.61466566180655,
+  "source_sha256": "69ee4e046fd0d464acf4be00645907d7daae2dba7a15530ab03daa2524602fca",
+  "evidence": "reports/q08/20261223_193152_297333",
+  "status": "Validated with assisted retry",
+  "current_baseline_sha256": "e6fb6a9dd54a76c2daf1949f62204ebe8f2f3a4a5ca5346ce8665644291b3cf4",
+  "retry_sha256": "c71c00515da991a3ba19371de705bbb2301859f0618c092a830f8a7c9f672d8d",
+  "evidence_link": "legacy reconstruction; original baseline hash unavailable"
+}

@@ -1,0 +1,9 @@
+ WITH_COLUMNS:
+ [col("share_percent").cum_sum().alias("cumulative_share")] 
+   WITH_COLUMNS:
+   [((col("company_count") / col("company_count").sum()) * 100.0).alias("share_percent"), col("company_count").rank().alias("industry_rank")] 
+    SORT BY [descending: [true, false]] [col("company_count"), col("industry")]
+      AGGREGATE[maintain_order: false]
+        [len().alias("company_count")] BY [col("industry")]
+        FROM
+        DF ["company_name", "industry", "symbol", "series", ...]; PROJECT["industry"] 1/5 COLUMNS

@@ -1,0 +1,10 @@
+rows,workload,fastest_engine,median_ms,speedup_vs_pandas
+100000,compute,Polars lazy,6.3207,5.818
+100000,csv,Polars eager,8.4612,4.667
+100000,parquet,Polars lazy,6.9137,3.004
+500000,compute,DuckDB,11.5229,6.224
+500000,csv,Polars eager,22.1959,6.942
+500000,parquet,Polars lazy,17.1892,4.467
+1000000,compute,DuckDB,13.7487,9.866
+1000000,csv,Polars lazy,41.7067,6.971
+1000000,parquet,Polars eager,44.4424,3.949

@@ -1,0 +1,11 @@
+query_id,question,expected,actual,status,response_type,execution_seconds,error
+Q01,What is the total sales revenue?,2297200.8603000003,2297200.860299955,PASS,NumberResponse,15.786,
+Q02,What is the total profit?,286397.0217,286397.0217000013,PASS,NumberResponse,1.557,
+Q03,How many distinct customers are there?,793,793,PASS,NumberResponse,1.579,
+Q04,How many distinct orders are there?,5009,5009,PASS,NumberResponse,1.59,
+Q05,What is the total quantity of products sold?,37873,37873.0,PASS,NumberResponse,1.494,
+Q06,Which region has the highest total sales revenue? Return only the region name.,West,West,PASS,StringResponse,1.695,
+Q07,Which sub_category has the highest total sales? Return only the subcategory name.,Phones,Phones,PASS,StringResponse,1.694,
+Q08,Calculate average order value as total sales divided by the number of distinct order_id values.,458.61466566180883,229.8580008304938,INCORRECT,NumberResponse,1.499,
+Q09,How many individual transaction rows have profit strictly below zero?,1871,1871,PASS,NumberResponse,1.507,
+Q10,Calculate the overall profit margin as 100 multiplied by total profit divided by total sales. Return the percentage as a number.,12.467217240315604,12.467218036937526,PASS,NumberResponse,1.678,

@@ -1,0 +1,11 @@
+{
+    "pandas": "2.2.3",
+    "duckdb": "2.0.1",
+    "polars": "1.44.2",
+    "industry_groups": 20,
+    "companies": 500,
+    "duckdb_vs_pandas": "PASS",
+    "polars_eager_vs_pandas": "PASS",
+    "polars_lazy_vs_pandas": "PASS",
+    "source_sha256": "f010a10a22caf7cf7fbf7c61fa75a50976b568e0f5cea1bb485744aa1d818c23"
+}

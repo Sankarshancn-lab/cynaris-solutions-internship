@@ -1,0 +1,17 @@
+{
+    "records": 500,
+    "columns": 5,
+    "unique_companies": 500,
+    "unique_industries": 20,
+    "unique_symbols": 500,
+    "unique_isin": 500,
+    "missing_values": 0,
+    "blank_values": 0,
+    "duplicate_records": 0,
+    "series_distribution": {
+        "EQ": 496,
+        "RR": 3,
+        "BE": 1
+    },
+    "source_sha256": "f010a10a22caf7cf7fbf7c61fa75a50976b568e0f5cea1bb485744aa1d818c23"
+}

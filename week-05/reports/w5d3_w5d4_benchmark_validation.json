@@ -1,0 +1,12 @@
+{
+    "total_measurements": 180,
+    "configurations": 36,
+    "engines": 4,
+    "dataset_sizes": [
+        100000,
+        500000,
+        1000000
+    ],
+    "result_reconciliation": "PASS",
+    "benchmark_validation": "PASS"
+}

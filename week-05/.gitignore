@@ -1,0 +1,45 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyd
+
+# Testing and linting
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+.env
+.env.*
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.log
+~$*
+
+# Operating system files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editor configuration
+.vscode/
+.idea/
+
+# Local database files
+*.duckdb
+*.duckdb.wal
+*.db
+*.sqlite
+
+# Temporary benchmark datasets
+outputs/benchmarks/temp/
+outputs/benchmarks/synthetic_data/

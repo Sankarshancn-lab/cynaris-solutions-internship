@@ -1,0 +1,14 @@
+[
+  {
+    "query_id": "Q08",
+    "question": "Each row is one complete order. What is the average order value? Compute the arithmetic mean of the order_total column across all rows. Return a single number.",
+    "expected": 458.61466566180883,
+    "actual": 458.61466566180655,
+    "status": "PASS",
+    "response_type": "NumberResponse",
+    "execution_seconds": 12.408,
+    "error": "",
+    "prompt": "Each row is one complete order. What is the average order value? Compute the arithmetic mean of the order_total column across all rows. Return a single number. Use a single execute_sql_query call to calculate the answer. Return exactly one scalar value, not a chart, table or explanation. Do not import unnecessary libraries.",
+    "generated_code": "import pandas as pd\nresult = execute_sql_query('SELECT AVG(order_total) AS average_order_value FROM table_08d678945c2d9fc30d72385f69ca5350')\nresult = {'type': 'number', 'value': result.iloc[0]['average_order_value']}"
+  }
+]

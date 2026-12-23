@@ -1,0 +1,74 @@
+[
+  {
+    "query_id": "NSE04",
+    "question": "How many companies belong to Financial Services? The numeric column financial_services_flag contains 1 for matching companies and 0 for all other companies. Calculate the sum of the financial_services_flag column over all rows. Use one SQL SUM aggregation. Do not use a WHERE clause or placeholders. Return only one numeric value.",
+    "expected": 98,
+    "actual": 98.0,
+    "status": "PASS",
+    "response_type": "NumberResponse",
+    "execution_seconds": 5.833,
+    "error": "",
+    "prompt": "How many companies belong to Financial Services? The numeric column financial_services_flag contains 1 for matching companies and 0 for all other companies. Calculate the sum of the financial_services_flag column over all rows. Use one SQL SUM aggregation. Do not use a WHERE clause or placeholders. Return only one numeric value. Use a single execute_sql_query call to calculate the answer. Return exactly one scalar value, not a chart, table or explanation. Do not import unnecessary libraries.",
+    "generated_code": "import pandas as pd\nresult = execute_sql_query('SELECT SUM(financial_services_flag) AS total_financial_services FROM table_67c845e95bc48d51eeebb10e6298d71a')\nresult = {'type': 'number', 'value': result.iloc[0]['total_financial_services']}"
+  },
+  {
+    "query_id": "NSE05",
+    "question": "How many companies belong to Capital Goods? The numeric column capital_goods_flag contains 1 for matching companies and 0 for all other companies. Calculate the sum of the capital_goods_flag column over all rows. Use one SQL SUM aggregation. Do not use a WHERE clause or placeholders. Return only one numeric value.",
+    "expected": 69,
+    "actual": 69.0,
+    "status": "PASS",
+    "response_type": "NumberResponse",
+    "execution_seconds": 2.6,
+    "error": "",
+    "prompt": "How many companies belong to Capital Goods? The numeric column capital_goods_flag contains 1 for matching companies and 0 for all other companies. Calculate the sum of the capital_goods_flag column over all rows. Use one SQL SUM aggregation. Do not use a WHERE clause or placeholders. Return only one numeric value. Use a single execute_sql_query call to calculate the answer. Return exactly one scalar value, not a chart, table or explanation. Do not import unnecessary libraries.",
+    "generated_code": "import pandas as pd\nresult = execute_sql_query('SELECT SUM(capital_goods_flag) AS total_capital_goods FROM table_67c845e95bc48d51eeebb10e6298d71a')\nresult = {'type': 'number', 'value': result.iloc[0]['total_capital_goods']}"
+  },
+  {
+    "query_id": "NSE06",
+    "question": "How many companies belong to Healthcare? The numeric column healthcare_flag contains 1 for matching companies and 0 for all other companies. Calculate the sum of the healthcare_flag column over all rows. Use one SQL SUM aggregation. Do not use a WHERE clause or placeholders. Return only one numeric value.",
+    "expected": 44,
+    "actual": 44.0,
+    "status": "PASS",
+    "response_type": "NumberResponse",
+    "execution_seconds": 2.481,
+    "error": "",
+    "prompt": "How many companies belong to Healthcare? The numeric column healthcare_flag contains 1 for matching companies and 0 for all other companies. Calculate the sum of the healthcare_flag column over all rows. Use one SQL SUM aggregation. Do not use a WHERE clause or placeholders. Return only one numeric value. Use a single execute_sql_query call to calculate the answer. Return exactly one scalar value, not a chart, table or explanation. Do not import unnecessary libraries.",
+    "generated_code": "import pandas as pd\nresult = execute_sql_query('SELECT SUM(healthcare_flag) AS total_healthcare FROM table_67c845e95bc48d51eeebb10e6298d71a')\nresult = {'type': 'number', 'value': result.iloc[0]['total_healthcare']}"
+  },
+  {
+    "query_id": "NSE07",
+    "question": "How many companies belong to Information Technology? The numeric column information_technology_flag contains 1 for matching companies and 0 for all other companies. Calculate the sum of the information_technology_flag column over all rows. Use one SQL SUM aggregation. Do not use a WHERE clause or placeholders. Return only one numeric value.",
+    "expected": 25,
+    "actual": 25.0,
+    "status": "PASS",
+    "response_type": "NumberResponse",
+    "execution_seconds": 2.58,
+    "error": "",
+    "prompt": "How many companies belong to Information Technology? The numeric column information_technology_flag contains 1 for matching companies and 0 for all other companies. Calculate the sum of the information_technology_flag column over all rows. Use one SQL SUM aggregation. Do not use a WHERE clause or placeholders. Return only one numeric value. Use a single execute_sql_query call to calculate the answer. Return exactly one scalar value, not a chart, table or explanation. Do not import unnecessary libraries.",
+    "generated_code": "import pandas as pd\nresult = execute_sql_query('SELECT SUM(information_technology_flag) AS total_information_technology FROM table_67c845e95bc48d51eeebb10e6298d71a')\nresult = {'type': 'number', 'value': result.iloc[0]['total_information_technology']}"
+  },
+  {
+    "query_id": "NSE08",
+    "question": "How many companies belong to EQ? The numeric column eq_series_flag contains 1 for matching companies and 0 for all other companies. Calculate the sum of the eq_series_flag column over all rows. Use one SQL SUM aggregation. Do not use a WHERE clause or placeholders. Return only one numeric value.",
+    "expected": 496,
+    "actual": 496.0,
+    "status": "PASS",
+    "response_type": "NumberResponse",
+    "execution_seconds": 2.407,
+    "error": "",
+    "prompt": "How many companies belong to EQ? The numeric column eq_series_flag contains 1 for matching companies and 0 for all other companies. Calculate the sum of the eq_series_flag column over all rows. Use one SQL SUM aggregation. Do not use a WHERE clause or placeholders. Return only one numeric value. Use a single execute_sql_query call to calculate the answer. Return exactly one scalar value, not a chart, table or explanation. Do not import unnecessary libraries.",
+    "generated_code": "import pandas as pd\nresult = execute_sql_query('SELECT SUM(eq_series_flag) AS total_eq_series FROM table_67c845e95bc48d51eeebb10e6298d71a')\nresult = {'type': 'number', 'value': result.iloc[0]['total_eq_series']}"
+  },
+  {
+    "query_id": "NSE09",
+    "question": "How many companies belong to RR? The numeric column rr_series_flag contains 1 for matching companies and 0 for all other companies. Calculate the sum of the rr_series_flag column over all rows. Use one SQL SUM aggregation. Do not use a WHERE clause or placeholders. Return only one numeric value.",
+    "expected": 3,
+    "actual": 3.0,
+    "status": "PASS",
+    "response_type": "NumberResponse",
+    "execution_seconds": 2.416,
+    "error": "",
+    "prompt": "How many companies belong to RR? The numeric column rr_series_flag contains 1 for matching companies and 0 for all other companies. Calculate the sum of the rr_series_flag column over all rows. Use one SQL SUM aggregation. Do not use a WHERE clause or placeholders. Return only one numeric value. Use a single execute_sql_query call to calculate the answer. Return exactly one scalar value, not a chart, table or explanation. Do not import unnecessary libraries.",
+    "generated_code": "import pandas as pd\nresult = execute_sql_query('SELECT SUM(rr_series_flag) AS total_rr_series FROM table_67c845e95bc48d51eeebb10e6298d71a')\nresult = {'type': 'number', 'value': result.iloc[0]['total_rr_series']}"
+  }
+]

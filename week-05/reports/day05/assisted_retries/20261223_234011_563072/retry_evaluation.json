@@ -1,0 +1,21 @@
+{
+    "model": "qwen2.5-coder:3b",
+    "total_queries": 10,
+    "first_pass_correct": 4,
+    "first_pass_accuracy_percent": 40.0,
+    "retry_queries": 6,
+    "retry_correct": 6,
+    "resolved_across_attempts": 10,
+    "correct_answers": 10,
+    "accuracy_percent": 40.0,
+    "resolution_rate_percent": 100.0,
+    "evaluation_method": "Four original correct answers and six feature-engineered PandasAI retries.",
+    "source_sha256": "f010a10a22caf7cf7fbf7c61fa75a50976b568e0f5cea1bb485744aa1d818c23",
+    "original_attempt": "reports\\day05\\ai_attempts\\20261223_233527_346390",
+    "retry_attempt": "reports\\day05\\assisted_retries\\20261223_234011_563072",
+    "original_audit_sha256": "dce2d85173379b2a13614cb36841dcec31a6e30078b8701d632f65e0d14f2b93",
+    "retry_audit_sha256": "f0e271269892042def9b3b2d889f09aa03e474af12bc4c6dd784b631666a0380",
+    "sandbox_network": "none",
+    "failed_queries": [],
+    "status": "PASS"
+}

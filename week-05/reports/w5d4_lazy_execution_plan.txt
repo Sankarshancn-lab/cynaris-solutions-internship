@@ -1,0 +1,13 @@
+ WITH_COLUMNS:
+ [col("revenue").cum_sum().over([col("region")]).alias("cumulative_revenue")] 
+  SORT BY [col("region"), col("period")]
+    AGGREGATE[maintain_order: false]
+      [len().alias("transaction_count"), col("sales").sum().alias("revenue"), col("profit").sum()] BY [col("region"), col("period")]
+      FROM
+      simple π 4/4 ["region", "period", "sales", ... 1 other column]
+         WITH_COLUMNS:
+         [col("order_date").str.strptime(["raise"]).dt.to_string().alias("period")] 
+          Csv SCAN [C:/Users/Asus/cynaris-solutions-internship/week-02-python-data-analysis/outputs/exports/clean_data.csv]
+          PROJECT 4/21 COLUMNS
+          SELECTION: col("sales") >= 0.0
+          ESTIMATED ROWS: 10582

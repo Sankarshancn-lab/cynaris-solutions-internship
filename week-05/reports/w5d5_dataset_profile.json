@@ -1,0 +1,18 @@
+{
+    "rows": 500,
+    "columns": 5,
+    "missing_values": 0,
+    "blank_values": 0,
+    "duplicate_rows": 0,
+    "duplicate_symbols": 0,
+    "duplicate_isin": 0,
+    "unique_companies": 500,
+    "unique_industries": 20,
+    "series_distribution": {
+        "EQ": 496,
+        "RR": 3,
+        "BE": 1
+    },
+    "sha256": "f010a10a22caf7cf7fbf7c61fa75a50976b568e0f5cea1bb485744aa1d818c23",
+    "dataset_scope": "Company universe and industry classification"
+}

@@ -1,0 +1,21 @@
+industry,company_count,share_percent,cumulative_share,industry_rank
+Financial Services,98,19.6,19.6,1
+Capital Goods,69,13.8,33.400000000000006,2
+Healthcare,44,8.799999999999999,42.2,3
+Automobile and Auto Components,40,8.0,50.2,4
+Fast Moving Consumer Goods,28,5.6000000000000005,55.800000000000004,5
+Chemicals,26,5.2,61.00000000000001,6
+Information Technology,25,5.0,66.0,7
+Consumer Services,23,4.6,70.6,8
+Metals & Mining,20,4.0,74.6,9
+Oil Gas & Consumable Fuels,19,3.8,78.39999999999999,10
+Power,19,3.8,82.19999999999999,10
+Consumer Durables,16,3.2,85.39999999999999,11
+Realty,14,2.8000000000000003,88.19999999999999,12
+Services,14,2.8000000000000003,90.99999999999999,12
+Construction,13,2.6,93.59999999999998,13
+Construction Materials,11,2.1999999999999997,95.79999999999998,14
+Telecommunication,11,2.1999999999999997,97.99999999999999,14
+Textiles,5,1.0,98.99999999999999,15
+Media Entertainment & Publication,4,0.8,99.79999999999998,16
+Diversified,1,0.2,99.99999999999999,17

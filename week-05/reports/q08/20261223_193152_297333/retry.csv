@@ -1,0 +1,2 @@
+query_id,question,expected,actual,status,response_type,execution_seconds,error
+Q08,Each row is one complete order. What is the average order value? Compute the arithmetic mean of the order_total column across all rows. Return a single number.,458.61466566180883,458.61466566180655,PASS,NumberResponse,12.408,

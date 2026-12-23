@@ -1,0 +1,32 @@
+{
+    "NSE04": {
+        "original_column": "industry",
+        "category": "Financial Services",
+        "encoded_column": "financial_services_flag"
+    },
+    "NSE05": {
+        "original_column": "industry",
+        "category": "Capital Goods",
+        "encoded_column": "capital_goods_flag"
+    },
+    "NSE06": {
+        "original_column": "industry",
+        "category": "Healthcare",
+        "encoded_column": "healthcare_flag"
+    },
+    "NSE07": {
+        "original_column": "industry",
+        "category": "Information Technology",
+        "encoded_column": "information_technology_flag"
+    },
+    "NSE08": {
+        "original_column": "series",
+        "category": "EQ",
+        "encoded_column": "eq_series_flag"
+    },
+    "NSE09": {
+        "original_column": "series",
+        "category": "RR",
+        "encoded_column": "rr_series_flag"
+    }
+}

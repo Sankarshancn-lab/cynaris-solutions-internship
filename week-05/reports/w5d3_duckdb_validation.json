@@ -1,0 +1,14 @@
+{
+    "duckdb_version": "2.0.1",
+    "monthly_periods": 48,
+    "regions": 4,
+    "groups": 192,
+    "transactions": 9994,
+    "revenue": 2297200.86,
+    "profit": 286397.02,
+    "csv_bytes": 2317514,
+    "parquet_bytes": 449232,
+    "csv_reconciliation": "PASS",
+    "parquet_reconciliation": "PASS",
+    "source_sha256": "69ee4e046fd0d464acf4be00645907d7daae2dba7a15530ab03daa2524602fca"
+}

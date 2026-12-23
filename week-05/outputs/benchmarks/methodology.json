@@ -1,0 +1,21 @@
+{
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+    "pandas": "2.2.3",
+    "numpy": "1.26.4",
+    "duckdb": "2.0.1",
+    "polars": "1.44.2",
+    "pyarrow": "19.0.1",
+    "dataset_type": "Synthetic benchmark data",
+    "seed": 42,
+    "sizes": [
+        100000,
+        500000,
+        1000000
+    ],
+    "warmups": 1,
+    "measured_trials": 5,
+    "cache_policy": "Operating system cache not cleared",
+    "timing_policy": "Compute uses resident data. CSV and Parquet include file loading and computation. Results are materialized as Pandas DataFrames. Validation occurs outside measured time."
+}

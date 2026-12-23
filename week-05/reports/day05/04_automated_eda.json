@@ -1,0 +1,15 @@
+{
+    "source_rows": 500,
+    "analysis_columns": [
+        "industry",
+        "series",
+        "industry_size",
+        "symbol_length"
+    ],
+    "autoviz_png_count": 6,
+    "derived_features": {
+        "industry_size": "Number of companies in each industry",
+        "symbol_length": "Character length of the recorded symbol"
+    },
+    "source_sha256": "f010a10a22caf7cf7fbf7c61fa75a50976b568e0f5cea1bb485744aa1d818c23"
+}

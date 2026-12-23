@@ -1,0 +1,122 @@
+[
+  {
+    "query_id": "Q01",
+    "question": "What is the total sales revenue?",
+    "expected": 2297200.8603000003,
+    "actual": 2297200.860299955,
+    "status": "PASS",
+    "response_type": "NumberResponse",
+    "execution_seconds": 15.786,
+    "error": "",
+    "prompt": "What is the total sales revenue? Use a single execute_sql_query call to calculate the answer. Return exactly one scalar value, not a chart, table or explanation. Do not import unnecessary libraries.",
+    "generated_code": "import pandas as pd\nresult = execute_sql_query('SELECT SUM(sales) AS total_sales FROM table_11be4608c950b3b46aaf390f27e13af3')\nresult = {'type': 'number', 'value': result.iloc[0]['total_sales']}"
+  },
+  {
+    "query_id": "Q02",
+    "question": "What is the total profit?",
+    "expected": 286397.0217,
+    "actual": 286397.0217000013,
+    "status": "PASS",
+    "response_type": "NumberResponse",
+    "execution_seconds": 1.557,
+    "error": "",
+    "prompt": "What is the total profit? Use a single execute_sql_query call to calculate the answer. Return exactly one scalar value, not a chart, table or explanation. Do not import unnecessary libraries.",
+    "generated_code": "import pandas as pd\nresult = execute_sql_query('SELECT SUM(profit) AS total_profit FROM table_11be4608c950b3b46aaf390f27e13af3')\nresult = {'type': 'number', 'value': result.iloc[0]['total_profit']}"
+  },
+  {
+    "query_id": "Q03",
+    "question": "How many distinct customers are there?",
+    "expected": 793,
+    "actual": 793,
+    "status": "PASS",
+    "response_type": "NumberResponse",
+    "execution_seconds": 1.579,
+    "error": "",
+    "prompt": "How many distinct customers are there? Use a single execute_sql_query call to calculate the answer. Return exactly one scalar value, not a chart, table or explanation. Do not import unnecessary libraries.",
+    "generated_code": "import pandas as pd\nresult = execute_sql_query('SELECT COUNT(DISTINCT customer_id) AS distinct_customers FROM table_11be4608c950b3b46aaf390f27e13af3')\nresult = {'type': 'number', 'value': result.iloc[0]['distinct_customers']}"
+  },
+  {
+    "query_id": "Q04",
+    "question": "How many distinct orders are there?",
+    "expected": 5009,
+    "actual": 5009,
+    "status": "PASS",
+    "response_type": "NumberResponse",
+    "execution_seconds": 1.59,
+    "error": "",
+    "prompt": "How many distinct orders are there? Use a single execute_sql_query call to calculate the answer. Return exactly one scalar value, not a chart, table or explanation. Do not import unnecessary libraries.",
+    "generated_code": "import pandas as pd\nresult = execute_sql_query('SELECT COUNT(DISTINCT order_id) AS distinct_orders FROM table_11be4608c950b3b46aaf390f27e13af3')\nresult = {'type': 'number', 'value': result.iloc[0]['distinct_orders']}"
+  },
+  {
+    "query_id": "Q05",
+    "question": "What is the total quantity of products sold?",
+    "expected": 37873,
+    "actual": 37873.0,
+    "status": "PASS",
+    "response_type": "NumberResponse",
+    "execution_seconds": 1.494,
+    "error": "",
+    "prompt": "What is the total quantity of products sold? Use a single execute_sql_query call to calculate the answer. Return exactly one scalar value, not a chart, table or explanation. Do not import unnecessary libraries.",
+    "generated_code": "import pandas as pd\nresult = execute_sql_query('SELECT SUM(quantity) AS total_quantity FROM table_11be4608c950b3b46aaf390f27e13af3')\nresult = {'type': 'number', 'value': result.iloc[0]['total_quantity']}"
+  },
+  {
+    "query_id": "Q06",
+    "question": "Which region has the highest total sales revenue? Return only the region name.",
+    "expected": "West",
+    "actual": "West",
+    "status": "PASS",
+    "response_type": "StringResponse",
+    "execution_seconds": 1.695,
+    "error": "",
+    "prompt": "Which region has the highest total sales revenue? Return only the region name. Use a single execute_sql_query call to calculate the answer. Return exactly one scalar value, not a chart, table or explanation. Do not import unnecessary libraries.",
+    "generated_code": "import pandas as pd\nresult = execute_sql_query('SELECT region, SUM(sales) AS total_sales FROM table_11be4608c950b3b46aaf390f27e13af3 GROUP BY region ORDER BY total_sales DESC LIMIT 1')\nresult = {'type': 'string', 'value': result.iloc[0]['region']}"
+  },
+  {
+    "query_id": "Q07",
+    "question": "Which sub_category has the highest total sales? Return only the subcategory name.",
+    "expected": "Phones",
+    "actual": "Phones",
+    "status": "PASS",
+    "response_type": "StringResponse",
+    "execution_seconds": 1.694,
+    "error": "",
+    "prompt": "Which sub_category has the highest total sales? Return only the subcategory name. Use a single execute_sql_query call to calculate the answer. Return exactly one scalar value, not a chart, table or explanation. Do not import unnecessary libraries.",
+    "generated_code": "import pandas as pd\nresult = execute_sql_query('SELECT sub_category, SUM(sales) AS total_sales FROM table_11be4608c950b3b46aaf390f27e13af3 GROUP BY sub_category ORDER BY total_sales DESC LIMIT 1')\nresult = {'type': 'string', 'value': result.iloc[0]['sub_category']}"
+  },
+  {
+    "query_id": "Q08",
+    "question": "Calculate average order value as total sales divided by the number of distinct order_id values.",
+    "expected": 458.61466566180883,
+    "actual": 229.8580008304938,
+    "status": "INCORRECT",
+    "response_type": "NumberResponse",
+    "execution_seconds": 1.499,
+    "error": "",
+    "prompt": "Calculate average order value as total sales divided by the number of distinct order_id values. Use a single execute_sql_query call to calculate the answer. Return exactly one scalar value, not a chart, table or explanation. Do not import unnecessary libraries.",
+    "generated_code": "import pandas as pd\nresult = execute_sql_query('SELECT AVG(sales) AS average_order_value FROM table_11be4608c950b3b46aaf390f27e13af3')\nresult = {'type': 'number', 'value': result.iloc[0]['average_order_value']}"
+  },
+  {
+    "query_id": "Q09",
+    "question": "How many individual transaction rows have profit strictly below zero?",
+    "expected": 1871,
+    "actual": 1871,
+    "status": "PASS",
+    "response_type": "NumberResponse",
+    "execution_seconds": 1.507,
+    "error": "",
+    "prompt": "How many individual transaction rows have profit strictly below zero? Use a single execute_sql_query call to calculate the answer. Return exactly one scalar value, not a chart, table or explanation. Do not import unnecessary libraries.",
+    "generated_code": "import pandas as pd\nresult = execute_sql_query('SELECT COUNT(*) AS transaction_count FROM table_11be4608c950b3b46aaf390f27e13af3 WHERE profit < 0')\nresult = {'type': 'number', 'value': result.iloc[0]['transaction_count']}"
+  },
+  {
+    "query_id": "Q10",
+    "question": "Calculate the overall profit margin as 100 multiplied by total profit divided by total sales. Return the percentage as a number.",
+    "expected": 12.467217240315604,
+    "actual": 12.467218036937526,
+    "status": "PASS",
+    "response_type": "NumberResponse",
+    "execution_seconds": 1.678,
+    "error": "",
+    "prompt": "Calculate the overall profit margin as 100 multiplied by total profit divided by total sales. Return the percentage as a number. Use a single execute_sql_query call to calculate the answer. Return exactly one scalar value, not a chart, table or explanation. Do not import unnecessary libraries.",
+    "generated_code": "import pandas as pd\nresult = execute_sql_query('SELECT CAST(SUM(profit) AS REAL) * 100 / SUM(sales) AS overall_profit_margin FROM table_11be4608c950b3b46aaf390f27e13af3')\nresult = {'type': 'number', 'value': result.iloc[0]['overall_profit_margin']}"
+  }
+]

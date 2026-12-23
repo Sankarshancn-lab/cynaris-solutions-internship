@@ -1,0 +1,46 @@
+{
+  "task": "W5D1",
+  "timestamp": "2026-12-23T19:04:49",
+  "model": "qwen2.5-coder:3b",
+  "source_rows": 9994,
+  "source_columns": 21,
+  "ai_columns": 9,
+  "source_sha256": "69ee4e046fd0d464acf4be00645907d7daae2dba7a15530ab03daa2524602fca",
+  "source_unchanged": true,
+  "required_queries": 10,
+  "attempted_queries": 10,
+  "passed_queries": 9,
+  "incorrect_queries": 1,
+  "error_queries": 0,
+  "timeout_queries": 0,
+  "pass_rate_percent": 90.0,
+  "median_execution_seconds": 1.585,
+  "question_handling_tests": [
+    {
+      "question": "",
+      "rejected": true,
+      "handled_by": "application_scope_validator"
+    },
+    {
+      "question": "Which one is best?",
+      "rejected": true,
+      "handled_by": "application_scope_validator"
+    },
+    {
+      "question": "What is the company's future stock price?",
+      "rejected": true,
+      "handled_by": "application_scope_validator"
+    }
+  ],
+  "docker_sandbox": {
+    "container_id": "a3c08efeba28271b891c3dd05362cc5ff4a99cd6aacd7972e3cf4017eb2aac16",
+    "network": "none",
+    "privileged": false,
+    "memory_limit": "2 GB",
+    "cpu_limit": 2,
+    "pids_limit": 128
+  },
+  "notebook_status": "PASS",
+  "runtime_error": "",
+  "analytical_validation": "FAIL"
+}

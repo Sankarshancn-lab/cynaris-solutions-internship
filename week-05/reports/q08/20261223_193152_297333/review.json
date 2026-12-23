@@ -1,0 +1,22 @@
+{
+  "model": "qwen2.5-coder:3b",
+  "source_sha256": "69ee4e046fd0d464acf4be00645907d7daae2dba7a15530ab03daa2524602fca",
+  "baseline_audit_sha256": "c71c00515da991a3ba19371de705bbb2301859f0618c092a830f8a7c9f672d8d",
+  "first_pass": "9/10",
+  "original_q08": 229.8580008304938,
+  "method": "Pandas sums sales per order. PandasAI computes mean order_total.",
+  "orders": 5009,
+  "expected": 458.61466566180883,
+  "actual": 458.61466566180655,
+  "status": "PASS",
+  "resolved": 10,
+  "sandbox": {
+    "container_id": "ea4b31f959a06a5905a3aa182d7856d462646eaff60350bbf3898a386428c57a",
+    "network": "none",
+    "privileged": false,
+    "memory_limit": "2 GB",
+    "cpu_limit": 2,
+    "pids_limit": 128
+  },
+  "notebook": "PASS"
+}

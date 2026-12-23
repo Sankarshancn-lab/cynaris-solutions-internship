@@ -1,0 +1,27 @@
+query_id,question,expected,actual,status,response_type,execution_seconds,error
+NSE01,How many companies are in this table? Count all rows.,500,500,PASS,NumberResponse,18.373,
+NSE02,How many distinct industry values are there?,20,20,PASS,NumberResponse,2.494,
+NSE03,Which industry contains the most companies? Return only the industry name.,Financial Services,Financial Services,PASS,StringResponse,2.67,
+NSE04,How many companies have industry equal to 'Financial Services'?,98,,ERROR,,8.101,"BinderException: Binder Error: Referenced column ""Financial Services"" not found in FROM clause!
+Candidate bindings: ""company_name"", ""industry""
+
+LINE 1: ... FROM table_2e558bb56aa56ef0c0a109dd0daeffee WHERE industry = ""Financial Services""
+                                                                         ^"
+NSE05,How many companies have industry equal to 'Capital Goods'?,69,,ERROR,,8.11,"BinderException: Binder Error: Referenced column ""Capital Goods"" not found in FROM clause!
+Candidate bindings: ""company_id""
+
+LINE 1: ... FROM table_2e558bb56aa56ef0c0a109dd0daeffee WHERE industry = ""Capital Goods""
+                                                                         ^"
+NSE06,How many companies have industry equal to 'Healthcare'?,44,,ERROR,,10.519,"BinderException: Binder Error: Referenced column ""Healthcare"" not found in FROM clause!
+Candidate bindings: ""company_name""
+
+LINE 1: ... FROM table_2e558bb56aa56ef0c0a109dd0daeffee WHERE industry = ""Healthcare""
+                                                                         ^"
+NSE07,How many companies have industry equal to 'Information Technology'?,25,,ERROR,,8.646,"BinderException: Binder Error: Referenced column ""Information Technology"" not found in FROM clause!
+Candidate bindings: ""series""
+
+LINE 1: ... FROM table_2e558bb56aa56ef0c0a109dd0daeffee WHERE industry = ""Information Technology""
+                                                                         ^"
+NSE08,How many companies have series equal to 'EQ'?,496,,ERROR,,8.608,InvalidInputException: Invalid Input Error: Values were not provided for the following prepared statement parameters: 1
+NSE09,How many companies have series equal to 'RR'?,3,,ERROR,,10.183,InvalidInputException: Invalid Input Error: Values were not provided for the following prepared statement parameters: 1
+NSE10,How many distinct series values are there?,3,3,PASS,NumberResponse,3.232,

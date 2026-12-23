@@ -1,0 +1,16 @@
+{
+    "total_companies": 500,
+    "industry_count": 20,
+    "largest_industry": "Financial Services",
+    "largest_industry_count": 98,
+    "largest_industry_share": 19.6,
+    "top_2_share": 33.4,
+    "top_5_share": 55.8,
+    "top_10_share": 78.4,
+    "mean_companies_per_industry": 25.0,
+    "median_companies_per_industry": 19.0,
+    "company_count_hhi": 0.090952,
+    "hhi_10000_scale": 909.52,
+    "effective_industry_count": 10.9948,
+    "shannon_entropy_bits": 3.841652
+}

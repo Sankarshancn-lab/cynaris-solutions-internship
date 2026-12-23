@@ -1,0 +1,122 @@
+[
+  {
+    "query_id": "NSE01",
+    "question": "How many companies are in this table? Count all rows.",
+    "expected": 500,
+    "actual": 500,
+    "status": "PASS",
+    "response_type": "NumberResponse",
+    "execution_seconds": 18.373,
+    "error": "",
+    "prompt": "How many companies are in this table? Count all rows. Use a single execute_sql_query call to calculate the answer. Return exactly one scalar value, not a chart, table or explanation. Do not import unnecessary libraries.",
+    "generated_code": "import pandas as pd\nresult_df = execute_sql_query('SELECT COUNT(*) FROM table_2e558bb56aa56ef0c0a109dd0daeffee')\nresult = result_df.iloc[0, 0]\nresult = {'type': 'number', 'value': result}"
+  },
+  {
+    "query_id": "NSE02",
+    "question": "How many distinct industry values are there?",
+    "expected": 20,
+    "actual": 20,
+    "status": "PASS",
+    "response_type": "NumberResponse",
+    "execution_seconds": 2.494,
+    "error": "",
+    "prompt": "How many distinct industry values are there? Use a single execute_sql_query call to calculate the answer. Return exactly one scalar value, not a chart, table or explanation. Do not import unnecessary libraries.",
+    "generated_code": "import pandas as pd\nresult_df = execute_sql_query('SELECT COUNT(DISTINCT industry) FROM table_2e558bb56aa56ef0c0a109dd0daeffee')\nresult = result_df.iloc[0, 0]\nresult = {'type': 'number', 'value': result}"
+  },
+  {
+    "query_id": "NSE03",
+    "question": "Which industry contains the most companies? Return only the industry name.",
+    "expected": "Financial Services",
+    "actual": "Financial Services",
+    "status": "PASS",
+    "response_type": "StringResponse",
+    "execution_seconds": 2.67,
+    "error": "",
+    "prompt": "Which industry contains the most companies? Return only the industry name. Use a single execute_sql_query call to calculate the answer. Return exactly one scalar value, not a chart, table or explanation. Do not import unnecessary libraries.",
+    "generated_code": "import pandas as pd\nresult_df = execute_sql_query('SELECT industry, COUNT(*) as company_count FROM table_2e558bb56aa56ef0c0a109dd0daeffee GROUP BY industry ORDER BY company_count DESC LIMIT 1')\nresult = result_df.iloc[0, 0]\nresult = {'type': 'string', 'value': result}"
+  },
+  {
+    "query_id": "NSE04",
+    "question": "How many companies have industry equal to 'Financial Services'?",
+    "expected": 98,
+    "actual": null,
+    "status": "ERROR",
+    "response_type": "",
+    "execution_seconds": 8.101,
+    "error": "BinderException: Binder Error: Referenced column \"Financial Services\" not found in FROM clause!\nCandidate bindings: \"company_name\", \"industry\"\n\nLINE 1: ... FROM table_2e558bb56aa56ef0c0a109dd0daeffee WHERE industry = \"Financial Services\"\n                                                                         ^",
+    "prompt": "How many companies have industry equal to 'Financial Services'? Use a single execute_sql_query call to calculate the answer. Return exactly one scalar value, not a chart, table or explanation. Do not import unnecessary libraries.",
+    "generated_code": ""
+  },
+  {
+    "query_id": "NSE05",
+    "question": "How many companies have industry equal to 'Capital Goods'?",
+    "expected": 69,
+    "actual": null,
+    "status": "ERROR",
+    "response_type": "",
+    "execution_seconds": 8.11,
+    "error": "BinderException: Binder Error: Referenced column \"Capital Goods\" not found in FROM clause!\nCandidate bindings: \"company_id\"\n\nLINE 1: ... FROM table_2e558bb56aa56ef0c0a109dd0daeffee WHERE industry = \"Capital Goods\"\n                                                                         ^",
+    "prompt": "How many companies have industry equal to 'Capital Goods'? Use a single execute_sql_query call to calculate the answer. Return exactly one scalar value, not a chart, table or explanation. Do not import unnecessary libraries.",
+    "generated_code": ""
+  },
+  {
+    "query_id": "NSE06",
+    "question": "How many companies have industry equal to 'Healthcare'?",
+    "expected": 44,
+    "actual": null,
+    "status": "ERROR",
+    "response_type": "",
+    "execution_seconds": 10.519,
+    "error": "BinderException: Binder Error: Referenced column \"Healthcare\" not found in FROM clause!\nCandidate bindings: \"company_name\"\n\nLINE 1: ... FROM table_2e558bb56aa56ef0c0a109dd0daeffee WHERE industry = \"Healthcare\"\n                                                                         ^",
+    "prompt": "How many companies have industry equal to 'Healthcare'? Use a single execute_sql_query call to calculate the answer. Return exactly one scalar value, not a chart, table or explanation. Do not import unnecessary libraries.",
+    "generated_code": ""
+  },
+  {
+    "query_id": "NSE07",
+    "question": "How many companies have industry equal to 'Information Technology'?",
+    "expected": 25,
+    "actual": null,
+    "status": "ERROR",
+    "response_type": "",
+    "execution_seconds": 8.646,
+    "error": "BinderException: Binder Error: Referenced column \"Information Technology\" not found in FROM clause!\nCandidate bindings: \"series\"\n\nLINE 1: ... FROM table_2e558bb56aa56ef0c0a109dd0daeffee WHERE industry = \"Information Technology\"\n                                                                         ^",
+    "prompt": "How many companies have industry equal to 'Information Technology'? Use a single execute_sql_query call to calculate the answer. Return exactly one scalar value, not a chart, table or explanation. Do not import unnecessary libraries.",
+    "generated_code": ""
+  },
+  {
+    "query_id": "NSE08",
+    "question": "How many companies have series equal to 'EQ'?",
+    "expected": 496,
+    "actual": null,
+    "status": "ERROR",
+    "response_type": "",
+    "execution_seconds": 8.608,
+    "error": "InvalidInputException: Invalid Input Error: Values were not provided for the following prepared statement parameters: 1",
+    "prompt": "How many companies have series equal to 'EQ'? Use a single execute_sql_query call to calculate the answer. Return exactly one scalar value, not a chart, table or explanation. Do not import unnecessary libraries.",
+    "generated_code": ""
+  },
+  {
+    "query_id": "NSE09",
+    "question": "How many companies have series equal to 'RR'?",
+    "expected": 3,
+    "actual": null,
+    "status": "ERROR",
+    "response_type": "",
+    "execution_seconds": 10.183,
+    "error": "InvalidInputException: Invalid Input Error: Values were not provided for the following prepared statement parameters: 1",
+    "prompt": "How many companies have series equal to 'RR'? Use a single execute_sql_query call to calculate the answer. Return exactly one scalar value, not a chart, table or explanation. Do not import unnecessary libraries.",
+    "generated_code": ""
+  },
+  {
+    "query_id": "NSE10",
+    "question": "How many distinct series values are there?",
+    "expected": 3,
+    "actual": 3,
+    "status": "PASS",
+    "response_type": "NumberResponse",
+    "execution_seconds": 3.232,
+    "error": "",
+    "prompt": "How many distinct series values are there? Use a single execute_sql_query call to calculate the answer. Return exactly one scalar value, not a chart, table or explanation. Do not import unnecessary libraries.",
+    "generated_code": "import pandas as pd\nresult_df = execute_sql_query('SELECT COUNT(DISTINCT series) as series_count FROM table_2e558bb56aa56ef0c0a109dd0daeffee')\nresult = result_df.iloc[0, 0]\nresult = {'type': 'number', 'value': result}"
+  }
+]

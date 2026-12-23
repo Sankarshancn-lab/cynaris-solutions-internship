@@ -1,0 +1,20 @@
+{
+    "model": "qwen2.5-coder:3b",
+    "total_queries": 10,
+    "attempted_queries": 10,
+    "correct_answers": 4,
+    "accuracy_percent": 40.0,
+    "median_seconds": 8.359,
+    "failed_queries": [
+        "NSE04",
+        "NSE05",
+        "NSE06",
+        "NSE07",
+        "NSE08",
+        "NSE09"
+    ],
+    "sandbox_network": "none",
+    "source_sha256": "f010a10a22caf7cf7fbf7c61fa75a50976b568e0f5cea1bb485744aa1d818c23",
+    "attempt_directory": "reports\\day05\\ai_attempts\\20261223_233527_346390",
+    "status": "REVIEW_REQUIRED"
+}

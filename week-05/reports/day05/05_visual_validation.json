@@ -1,0 +1,7 @@
+{
+    "business_charts": 4,
+    "automated_charts": 6,
+    "sweetviz_browser_render": "PASS",
+    "image_readability": "PASS",
+    "manual_visual_review": "PENDING"
+}

@@ -1,0 +1,6 @@
+column,missing,unique_values,data_type
+company_name,0,500,object
+industry,0,20,object
+symbol,0,500,object
+series,0,3,object
+isin,0,500,object
