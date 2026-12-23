@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<title>Superstore | Executive review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f5;color:#142c42;font:17px/1.5 Segoe UI,Arial}
+main{max-width:1500px;margin:auto;padding:34px}header{background:#102d43;color:white;padding:26px 32px;border-radius:15px}
+h1{margin:4px 0;font-size:35px}small{color:#75e6cf;letter-spacing:2px}h2{margin:0 0 15px;font-size:21px}
+section,article{background:white;padding:22px;border-radius:13px;box-shadow:0 2px 5px #132b4010}
+.grid,.pair{display:grid;gap:14px;margin:18px 0;grid-template-columns:repeat(6,1fr)}.pair{grid-template-columns:1fr 1fr}
+article{padding:17px;color:#425966;border-top:4px solid #14847c}strong{display:block;font-size:24px;color:#102d43}
+.bar{display:grid;grid-template-columns:78px 1fr 132px;align-items:center;margin:15px 0}i{background:#12857e;height:16px;border-radius:3px}
+.bar b{text-align:right}.pair section+section i{background:#3567a7}
+button,a{display:inline-block;background:#d4f5ec;color:#114c4b;border:0;padding:10px 16px;border-radius:7px;font:inherit;cursor:pointer;text-decoration:none;margin:16px 8px 0 0}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:14px;border-bottom:1px solid #dde7ed}
+td:last-child{color:#08705c;font-weight:bold}code{display:block;color:#405b73;font-size:14px;overflow-wrap:anywhere}
+footer{padding:14px;color:#496576}@media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}.pair{grid-template-columns:1fr}}
+</style><main><header><small>CYNARIS SOLUTIONS &nbsp; / &nbsp; P74 &nbsp; / &nbsp; WEEK 06</small>
+<h1>Superstore sales and profitability</h1>January 2014 – December 2017 · USD · 2026-12-23 21:05 UTC
+<br><button id="toggle" onclick="document.getElementById('summary').hidden=!document.getElementById('summary').hidden;document.getElementById('audit').hidden=!document.getElementById('audit').hidden;this.textContent=document.getElementById('audit').hidden?'Inspect SQL':'Executive view'">Inspect SQL</button>
+<a href="http://127.0.0.1:8088/superset/dashboard/p74-superstore-day03/">Filter in Superset ↗</a><a download href="day04_metrics.csv">Download CSV</a></header>
+<div id="summary"><div class="grid"><article>Revenue<strong>$2,297,200.86</strong></article><article>Profit<strong>$286,397.02</strong></article><article>Orders<strong>5,009</strong></article><article>Customers<strong>793</strong></article><article>Avg. order<strong>$458.61</strong></article><article>Profit margin<strong>12.47%</strong></article></div><div class="pair"><section><h2>Annual revenue</h2><div class="bar"><span>2014</span><i style="width:66.04%"></i><b>$484,247.50</b></div><div class="bar"><span>2015</span><i style="width:64.17%"></i><b>$470,532.51</b></div><div class="bar"><span>2016</span><i style="width:83.09%"></i><b>$609,205.60</b></div><div class="bar"><span>2017</span><i style="width:100.00%"></i><b>$733,215.26</b></div></section>
+<section><h2>Regional revenue</h2><div class="bar"><span>West</span><i style="width:100.00%"></i><b>$725,457.82</b></div><div class="bar"><span>East</span><i style="width:93.57%"></i><b>$678,781.24</b></div><div class="bar"><span>Central</span><i style="width:69.09%"></i><b>$501,239.89</b></div><div class="bar"><span>South</span><i style="width:54.00%"></i><b>$391,721.91</b></div></section></div>
+<section><h2>Management priorities</h2>Revenue changed by <b>+20.4%</b> in 2017 versus 2016.
+West contributed 31.6% of total sales.
+Compare its category mix with the lowest-revenue region before reallocating sales resources.
+<p>Tables recorded the lowest profit at <b>$-17,725.48</b>.
+Review discounts and shipping costs on these orders before changing prices.</p></section></div>
+<div id="audit" hidden><section style="margin-top:18px"><h2>Integration check · 5 of 5 values matched</h2>
+<table><thead><tr><th>Question and generated SQL</th><th>Vanna / SQLite</th><th>Superset / PostgreSQL</th><th>Result</th></tr></thead>
+<tbody><tr><td>What is total sales revenue?<code>SELECT SUM(sales) FROM order_items</code></td><td>2,297,200.8603</td><td>2,297,200.8603</td><td>Matched</td></tr><tr><td>What is total profit?<code>SELECT SUM(profit) FROM order_items</code></td><td>286,397.0217</td><td>286,397.0217</td><td>Matched</td></tr><tr><td>How many distinct orders were placed?<code>SELECT COUNT(DISTINCT order_id) FROM order_items</code></td><td>5,009.0000</td><td>5,009.0000</td><td>Matched</td></tr><tr><td>How many distinct customers placed orders?<code>SELECT COUNT(DISTINCT customer_id) FROM order_items</code></td><td>793.0000</td><td>793.0000</td><td>Matched</td></tr><tr><td>What is average order value, defined as total sales per distinct order?<code>SELECT SUM(sales) / NULLIF(COUNT(DISTINCT order_id), 0) FROM order_items</code></td><td>458.6147</td><td>458.6147</td><td>Matched</td></tr></tbody></table><p>12 chart queries and 6 filtered KPI checks passed. Filter set: West, Technology, Consumer, 2017.</p></section></div>
+<footer>Snapshot of all regions · Filters apply in Superset only · Profit margin comes from Superset and is checked against profit ÷ sales.</footer></main></html>

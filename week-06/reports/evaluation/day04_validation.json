@@ -1,0 +1,70 @@
+{
+  "utc": "2026-12-23 21:05 UTC",
+  "answers": [
+    {
+      "metric": "Revenue",
+      "question": "What is total sales revenue?",
+      "sql": "SELECT SUM(sales) FROM order_items",
+      "vanna": 2297200.8603,
+      "superset": 2297200.8603
+    },
+    {
+      "metric": "Profit",
+      "question": "What is total profit?",
+      "sql": "SELECT SUM(profit) FROM order_items",
+      "vanna": 286397.0217,
+      "superset": 286397.0217
+    },
+    {
+      "metric": "Orders",
+      "question": "How many distinct orders were placed?",
+      "sql": "SELECT COUNT(DISTINCT order_id) FROM order_items",
+      "vanna": 5009,
+      "superset": 5009.0
+    },
+    {
+      "metric": "Customers",
+      "question": "How many distinct customers placed orders?",
+      "sql": "SELECT COUNT(DISTINCT customer_id) FROM order_items",
+      "vanna": 793,
+      "superset": 793.0
+    },
+    {
+      "metric": "Avg. order",
+      "question": "What is average order value, defined as total sales per distinct order?",
+      "sql": "SELECT SUM(sales) / NULLIF(COUNT(DISTINCT order_id), 0) FROM order_items",
+      "vanna": 458.6146656618087,
+      "superset": 458.6146656618088
+    }
+  ],
+  "annual_sales": {
+    "2014": 484247.4981,
+    "2015": 470532.509,
+    "2016": 609205.598,
+    "2017": 733215.2552
+  },
+  "filtered": {
+    "Revenue": {
+      "1": 39726.322
+    },
+    "Profit": {
+      "1": 11512.2147
+    },
+    "Orders": {
+      "1": 77.0
+    },
+    "Customers": {
+      "1": 72.0
+    },
+    "Avg. order": {
+      "1": 515.9262597402598
+    },
+    "Profit margin": {
+      "1": 0.289788083074995
+    }
+  },
+  "margin": 0.12467217240315605,
+  "chart_count": 12,
+  "collection": "w6-domain-24d6ecea44e19447",
+  "source_sha256": "305ea69ecac6af8c53750f4862f9a6ff6bcb325ce42be9133f290e115bb42b23"
+}
