@@ -1,0 +1,11 @@
+{
+  "deps": "Validated",
+  "tests": "Validated",
+  "charts": "Validated",
+  "visual_review": "Passed for observed Plotly/ECharts monthly line chart; other types pending browser review",
+  "git_commit": "Not attempted",
+  "existing_app_packages_unchanged": true,
+  "eda_environment_unchanged": true,
+  "m1_m2_core_unchanged": true,
+  "prior_weeks_status_unchanged": true
+}
