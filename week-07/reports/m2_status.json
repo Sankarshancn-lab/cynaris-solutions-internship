@@ -1,0 +1,11 @@
+{
+  "deps": "Validated",
+  "tests": "Validated",
+  "ydata": "Validated",
+  "sweetviz": "Validated",
+  "visual_review": "Passed for observed EDA tabs and downloaded HTML files",
+  "git_commit": "Not attempted",
+  "m1_environment_unchanged": true,
+  "m1_core_unchanged": true,
+  "prior_weeks_status_unchanged": true
+}

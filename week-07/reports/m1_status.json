@@ -1,0 +1,8 @@
+{
+  "deps": "Validated",
+  "tests": "Validated",
+  "live": "Validated",
+  "prior_weeks_unchanged": true,
+  "visual_review": "Passed for observed preview and AI result; browser upload not demonstrated",
+  "git_commit": "Not attempted"
+}

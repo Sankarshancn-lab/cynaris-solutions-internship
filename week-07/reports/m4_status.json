@@ -1,0 +1,11 @@
+{
+  "deps": "Validated",
+  "tests": "Validated",
+  "live": "Validated",
+  "visual_review": "Pending",
+  "git_commit": "Not attempted",
+  "database_unchanged": true,
+  "previous_core_and_standalone_unchanged": true,
+  "environments_unchanged": true,
+  "prior_weeks_status_unchanged": true
+}

@@ -1,0 +1,12 @@
+{
+  "m4_gate": "Validated",
+  "tests": "Validated",
+  "csv_live": "Validated",
+  "visual_review": "Pending",
+  "git_commit": "Not attempted",
+  "analytics_core_unchanged": true,
+  "environments_unchanged": true,
+  "standalone_vanna_unchanged": true,
+  "database_unchanged": true,
+  "prior_weeks_status_unchanged": true
+}

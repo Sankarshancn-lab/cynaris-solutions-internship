@@ -1,0 +1,6 @@
+pandasai==2.4.2
+numpy==1.26.4
+streamlit==1.41.1
+pyarrow==19.0.1
+pytest==8.3.5
+ruff==0.11.13

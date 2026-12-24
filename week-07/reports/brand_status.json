@@ -1,0 +1,112 @@
+{
+  "brand": "MetricLoom BI",
+  "changed_files": [
+    "app\\app.py",
+    "week7_m5.py",
+    "week7_m6.py",
+    "docs\\m6_runbook.md",
+    "docs\\weekly_report.md"
+  ],
+  "tests": "Validated",
+  "analytics_and_database_unchanged": true,
+  "git_index_unchanged": true,
+  "screenshots": [
+    {
+      "timestamp": "025957",
+      "name": "p74_01_sql_top10_products_query",
+      "status": "Not found"
+    },
+    {
+      "timestamp": "030010",
+      "name": "p74_02_sql_top10_products_results",
+      "status": "Not found"
+    },
+    {
+      "timestamp": "030016",
+      "name": "p74_03_sql_top10_products_chart",
+      "status": "Not found"
+    },
+    {
+      "timestamp": "030023",
+      "name": "p74_04_unified_query_history",
+      "status": "Not found"
+    },
+    {
+      "timestamp": "030033",
+      "name": "p74_05_system_status_live_services",
+      "status": "Not found"
+    },
+    {
+      "timestamp": "030043",
+      "name": "p74_06_visualization_monthly_sales_dual_engines",
+      "status": "Not found"
+    },
+    {
+      "timestamp": "030144",
+      "name": "p74_07_nse_automobile_filter_query",
+      "status": "Not found"
+    },
+    {
+      "timestamp": "030149",
+      "name": "p74_08_nse_automobile_filter_empty_result",
+      "status": "Not found"
+    },
+    {
+      "timestamp": "030218",
+      "name": "p74_09_nse_top5_industries_query",
+      "status": "Not found"
+    },
+    {
+      "timestamp": "030231",
+      "name": "p74_10_nse_top5_industries_results",
+      "status": "Not found"
+    },
+    {
+      "timestamp": "030236",
+      "name": "p74_11_nse_top5_industries_chart",
+      "status": "Not found"
+    },
+    {
+      "timestamp": "030315",
+      "name": "p74_12_nse_unique_industries_question",
+      "status": "Not found"
+    },
+    {
+      "timestamp": "030322",
+      "name": "p74_13_nse_unique_industries_result",
+      "status": "Not found"
+    },
+    {
+      "timestamp": "025811",
+      "name": "p74_data_workspace_preview",
+      "status": "Not found"
+    },
+    {
+      "timestamp": "025818",
+      "name": "p74_data_workspace_column_quality",
+      "status": "Not found"
+    },
+    {
+      "timestamp": "025828",
+      "name": "p74_executive_overview",
+      "status": "Not found"
+    },
+    {
+      "timestamp": "025919",
+      "name": "p74_superstore_sql_workspace",
+      "status": "Not found"
+    },
+    {
+      "timestamp": "025928",
+      "name": "p74_superstore_revenue_result",
+      "status": "Not found"
+    },
+    {
+      "timestamp": "025934",
+      "name": "p74_superstore_sql_history",
+      "status": "Not found"
+    }
+  ],
+  "visual_review": "New title screenshot pending",
+  "git_commit": "Not attempted"
+}
