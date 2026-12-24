@@ -82,10 +82,11 @@ def generate(path):
     """Runs only under the Vanna interpreter. No generated SQL goes to PostgreSQL."""
     import chromadb
     from chromadb.config import Settings
+    from train_day02 import Trained
+
     from day01.database import connect, scalar, schema, validate
     from day01.generator import MODEL, api
     from day01.reference import QUESTIONS
-    from train_day02 import Trained
 
     require((STORE / "chroma.sqlite3").is_file(), "Missing Day 2 Chroma database")
     require(
@@ -105,7 +106,9 @@ def generate(path):
             validate(sql)
             value = number(scalar(db, sql))
             print("[Vanna]", name, value, flush=True)
-            rows.append(dict(metric=name, question=question, sql=sql, vanna=value))
+            rows.append(
+                {"metric": name, "question": question, "sql": sql, "vanna": value}
+            )
     save(path, rows)
 
 
@@ -280,16 +283,16 @@ def main():
         capture(report, folder)
         save(
             folder / "day04_validation.json",
-            dict(
-                utc=stamp,
-                answers=rows,
-                annual_sales=years,
-                filtered=subset,
-                margin=margin,
-                chart_count=len(charts),
-                collection=COLLECTION,
-                source_sha256=hashlib.sha256(DB.read_bytes()).hexdigest(),
-            ),
+            {
+                "utc": stamp,
+                "answers": rows,
+                "annual_sales": years,
+                "filtered": subset,
+                "margin": margin,
+                "chart_count": len(charts),
+                "collection": COLLECTION,
+                "source_sha256": hashlib.sha256(DB.read_bytes()).hexdigest(),
+            },
         )
         (folder / "day04.md").write_text(
             """# Executive reporting
