@@ -1,0 +1,104 @@
+{
+  "complete": true,
+  "started_utc": "2026-12-24T18:54:27Z",
+  "verified_answers": 10,
+  "live_revenue_query": true,
+  "csv_verified": true,
+  "superset": {
+    "digest": "b747805b13e2ad55b1b81a508d8be025884e51384fc525219a0a82c2053d5fda",
+    "charts": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "dataset": 2,
+    "dashboard": 2,
+    "configured": true,
+    "full": {
+      "Opportunities": {
+        "total": 8800.0
+      },
+      "Won revenue": {
+        "total": 10005534.0
+      },
+      "Win rate": {
+        "total": 63.15005215318134
+      },
+      "Open deals": {
+        "total": 2089.0
+      },
+      "Pipeline by stage": {
+        "Won": 4238.0,
+        "Lost": 2473.0,
+        "Engaging": 1589.0,
+        "Prospecting": 500.0
+      },
+      "Revenue by office": {
+        "West": 3568647.0,
+        "Central": 3346293.0,
+        "East": 3090594.0
+      },
+      "Revenue by product": {
+        "GTX Pro": 3510578.0,
+        "GTX Plus Pro": 2629651.0,
+        "MG Advanced": 2216387.0,
+        "GTX Plus Basic": 705275.0,
+        "GTX Basic": 499263.0,
+        "GTK 500": 400612.0,
+        "MG Special": 43768.0
+      },
+      "Revenue by manager": {
+        "Melvin Marxen": 2251930.0,
+        "Summer Sewald": 1964750.0,
+        "Rocco Neubert": 1960545.0,
+        "Celia Rouche": 1603897.0,
+        "Cara Losch": 1130049.0,
+        "Dustin Brinkmann": 1094363.0
+      }
+    },
+    "office": "Central",
+    "filtered": {
+      "Opportunities": {
+        "total": 3512.0
+      },
+      "Won revenue": {
+        "total": 3346293.0
+      },
+      "Win rate": {
+        "total": 62.55760368663594
+      },
+      "Open deals": {
+        "total": 908.0
+      },
+      "Pipeline by stage": {
+        "Won": 1629.0,
+        "Lost": 975.0,
+        "Prospecting": 500.0,
+        "Engaging": 408.0
+      },
+      "Revenue by office": {
+        "Central": 3346293.0
+      },
+      "Revenue by product": {
+        "GTX Pro": 1104109.0,
+        "GTX Plus Pro": 931904.0,
+        "MG Advanced": 828947.0,
+        "GTX Plus Basic": 276512.0,
+        "GTX Basic": 182839.0,
+        "MG Special": 21982.0,
+        "GTK 500": 0.0
+      },
+      "Revenue by manager": {
+        "Melvin Marxen": 2251930.0,
+        "Dustin Brinkmann": 1094363.0
+      }
+    }
+  },
+  "superset_rendered": true,
+  "last_stage": "Superset browser review"
+}

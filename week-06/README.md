@@ -1,3 +1,24 @@
+<!-- week6-crm-index -->
+# Week 6 | Natural language SQL and business reporting
+
+This project connects local question answering to two reporting workflows. Superstore demonstrates how a metric definition changes a generated query. The CRM application lets sales managers compare teams, review open opportunities and ask for a company-wide KPI.
+
+![CRM overview](screenshots/day_05/W6D5_01_crm_dashboard.png)
+
+| Milestone | Evidence |
+|---|---|
+| 1. Schema-only baseline | [Saved evaluation](reports/evaluation/baseline_20261223T185825622877Z.jsonl) · 9/10 |
+| 2. Domain retrieval | [Evaluation](docs/day02.md) · 10/10 on the same questions |
+| 3. Superstore dashboard | [Superset checks](docs/day03.md) |
+| 4. Executive reporting | [Five KPI comparisons](docs/day04.md) |
+| 5. CRM sales application | [Setup and results](docs/day05.md) · [Final QA](reports/evaluation/week06_final.json) |
+
+[Weekly report](docs/weekly_report.md)
+
+The original Day 1 README is preserved at commit 505281b. The Day 1 evidence hash refers to that revision.
+
+---
+
 # Week 6 | SQL intelligence with Vanna and Superset
 
 ## Day 1 | Superstore natural language SQL baseline

@@ -1,0 +1,69 @@
+{
+  "screenshots": {
+    "W6D1_01_environment_validation.png": [
+      1480,
+      800
+    ],
+    "W6D1_02_natural_language_sql.png": [
+      1480,
+      977
+    ],
+    "W6D1_03_baseline_evaluation.png": [
+      1480,
+      977
+    ],
+    "W6D2_01_training_validation.png": [
+      1480,
+      666
+    ],
+    "W6D2_02_accuracy_comparison.png": [
+      1480,
+      1079
+    ],
+    "W6D3_01_overview.png": [
+      1835,
+      2639
+    ],
+    "W6D3_02_west.png": [
+      1835,
+      2692
+    ],
+    "W6D4_01_executive_reporting.png": [
+      1500,
+      928
+    ],
+    "W6D4_02_integration_validation.png": [
+      1500,
+      947
+    ],
+    "W6D5_01_crm_dashboard.png": [
+      1660,
+      1280
+    ],
+    "W6D5_02_natural_language_interface.png": [
+      1660,
+      920
+    ],
+    "W6D5_03_superset_crm.png": [
+      1850,
+      1669
+    ]
+  },
+  "export_chart_counts": {
+    "1": 12,
+    "2": 8
+  },
+  "office": "Central",
+  "utc": "2026-12-24T18:55:09.146605+00:00",
+  "crm_questions": 10,
+  "checks": [
+    "Day 1 references and tests",
+    "Day 4 regression tests",
+    "CRM source and SQL guards",
+    "Browser CSV totals",
+    "Live revenue question",
+    "8 chart queries and 8 office comparisons",
+    "Dashboard rendering",
+    "PNG decoding and export checks"
+  ]
+}

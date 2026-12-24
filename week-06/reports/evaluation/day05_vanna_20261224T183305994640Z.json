@@ -1,0 +1,199 @@
+{
+  "utc": "20261224T183305994640Z",
+  "db_sha256": "b747805b13e2ad55b1b81a508d8be025884e51384fc525219a0a82c2053d5fda",
+  "model": "qwen2.5-coder:3b",
+  "model_digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+  "collection": "crm-kpis-16782438622833b5",
+  "versions": {
+    "vanna": "0.7.9",
+    "chromadb": "0.6.3",
+    "sqlglot": "30.38.0"
+  },
+  "examples": [
+    {
+      "question": "Count the deals currently engaging.",
+      "sql": "SELECT engaging FROM crm_kpis;"
+    },
+    {
+      "question": "How many records lack an account?",
+      "sql": "SELECT missing_account FROM crm_kpis;"
+    }
+  ],
+  "retrieval": "binary word vectors, cosine, four nearest definitions",
+  "attempts": [
+    {
+      "question": "How many sales opportunities are in our entire pipeline across all stages?",
+      "expected_metric": "opportunities",
+      "expected": 8800,
+      "executed": true,
+      "correct": true,
+      "sql": "SELECT opportunities FROM crm_kpis;",
+      "metric": "opportunities",
+      "actual": 8800,
+      "retrieved": [
+        "opportunities",
+        "engaging",
+        "prospecting",
+        "open_deals"
+      ],
+      "elapsed_ms": 7139.78
+    },
+    {
+      "question": "How many deals did our team win?",
+      "expected_metric": "won",
+      "expected": 4238,
+      "executed": true,
+      "correct": true,
+      "sql": "SELECT won FROM crm_kpis;",
+      "metric": "won",
+      "actual": 4238,
+      "retrieved": [
+        "win_rate_pct",
+        "won",
+        "lost",
+        "open_deals"
+      ],
+      "elapsed_ms": 235.99
+    },
+    {
+      "question": "How many opportunities ended in a loss?",
+      "expected_metric": "lost",
+      "expected": 2473,
+      "executed": true,
+      "correct": true,
+      "sql": "SELECT lost FROM crm_kpis;",
+      "metric": "lost",
+      "actual": 2473,
+      "retrieved": [
+        "engaging",
+        "prospecting",
+        "open_deals",
+        "loss_rate_pct"
+      ],
+      "elapsed_ms": 236.44
+    },
+    {
+      "question": "How many deals remain open across both active stages?",
+      "expected_metric": "open_deals",
+      "expected": 2089,
+      "executed": true,
+      "correct": true,
+      "sql": "SELECT open_deals FROM crm_kpis;",
+      "metric": "open_deals",
+      "actual": 2089,
+      "retrieved": [
+        "opportunities",
+        "open_deals",
+        "won",
+        "lost"
+      ],
+      "elapsed_ms": 256.72
+    },
+    {
+      "question": "How many leads are still in prospecting?",
+      "expected_metric": "prospecting",
+      "expected": 500,
+      "executed": true,
+      "correct": true,
+      "sql": "SELECT prospecting FROM crm_kpis;",
+      "metric": "prospecting",
+      "actual": 500,
+      "retrieved": [
+        "prospecting",
+        "open_deals",
+        "won",
+        "lost"
+      ],
+      "elapsed_ms": 245.32
+    },
+    {
+      "question": "What revenue did we realize from closed won deals in dollars?",
+      "expected_metric": "won_revenue",
+      "expected": 10005534,
+      "executed": true,
+      "correct": true,
+      "sql": "SELECT won_revenue FROM crm_kpis;",
+      "metric": "won_revenue",
+      "actual": 10005534,
+      "retrieved": [
+        "won_revenue",
+        "win_rate_pct",
+        "won",
+        "loss_rate_pct"
+      ],
+      "elapsed_ms": 244.65
+    },
+    {
+      "question": "What was the average dollar value of a won opportunity?",
+      "expected_metric": "average_won_deal",
+      "expected": 2360.9093912222747,
+      "executed": true,
+      "correct": true,
+      "sql": "SELECT average_won_deal FROM crm_kpis;",
+      "metric": "average_won_deal",
+      "actual": 2360.9093912222747,
+      "retrieved": [
+        "average_won_deal",
+        "won",
+        "won_revenue",
+        "win_rate_pct"
+      ],
+      "elapsed_ms": 300.25
+    },
+    {
+      "question": "Among closed deals, what was the win rate as a percentage?",
+      "expected_metric": "win_rate_pct",
+      "expected": 63.15005215318134,
+      "executed": true,
+      "correct": true,
+      "sql": "SELECT win_rate_pct FROM crm_kpis;",
+      "metric": "win_rate_pct",
+      "actual": 63.15005215318134,
+      "retrieved": [
+        "win_rate_pct",
+        "loss_rate_pct",
+        "won_revenue",
+        "opportunities"
+      ],
+      "elapsed_ms": 251.38
+    },
+    {
+      "question": "What percentage of concluded opportunities did we lose?",
+      "expected_metric": "loss_rate_pct",
+      "expected": 36.84994784681866,
+      "executed": true,
+      "correct": true,
+      "sql": "SELECT loss_rate_pct FROM crm_kpis;",
+      "metric": "loss_rate_pct",
+      "actual": 36.84994784681866,
+      "retrieved": [
+        "engaging",
+        "prospecting",
+        "open_deals",
+        "loss_rate_pct"
+      ],
+      "elapsed_ms": 228.88
+    },
+    {
+      "question": "Estimate the open pipeline at one unit of list price per opportunity.",
+      "expected_metric": "open_list_price_proxy",
+      "expected": 4966215,
+      "executed": true,
+      "correct": true,
+      "sql": "SELECT open_list_price_proxy FROM crm_kpis;",
+      "metric": "open_list_price_proxy",
+      "actual": 4966215,
+      "retrieved": [
+        "open_list_price_proxy",
+        "open_deals",
+        "opportunities",
+        "prospecting"
+      ],
+      "elapsed_ms": 277.0
+    }
+  ],
+  "executed": 10,
+  "correct": 10,
+  "total": 10,
+  "accuracy_pct": 100.0
+}

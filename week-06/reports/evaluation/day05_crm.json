@@ -1,0 +1,42 @@
+{
+  "source": "Maven Analytics CRM Sales Opportunities",
+  "mirror": "https://raw.githubusercontent.com/Pitruder/Maven-Sales-Challenge/main/CRM%2BSales%2BOpportunities.zip",
+  "archive_sha256": "f7d1a04f2651dd8c0a2d01d2e9c161438983dde01db47c3d8ba6e774012d01a1",
+  "db_sha256": "b747805b13e2ad55b1b81a508d8be025884e51384fc525219a0a82c2053d5fda",
+  "rows": {
+    "accounts": 85,
+    "products": 7,
+    "sales_teams": 35,
+    "sales_pipeline": 8800
+  },
+  "kpis": {
+    "opportunities": 8800,
+    "won": 4238,
+    "lost": 2473,
+    "open_deals": 2089,
+    "engaging": 1589,
+    "prospecting": 500,
+    "missing_account": 1425,
+    "won_revenue": 10005534,
+    "average_won_deal": 2360.9093912222747,
+    "win_rate_pct": 63.15005215318134,
+    "loss_rate_pct": 36.84994784681866,
+    "open_list_price_proxy": 4966215
+  },
+  "cleaning": [
+    "Trim text and preserve blanks as NULL",
+    "GTXPro to GTX Pro",
+    "technolgy to technology"
+  ],
+  "definitions": [
+    "Win and loss rates use closed opportunities only.",
+    "Open list price assumes one unit per opportunity. Actual open deal values are unavailable.",
+    "Accounts revenue is in millions and is excluded from deal revenue."
+  ],
+  "checks": [
+    "integrity_check",
+    "foreign_key_check",
+    "unique joined opportunities",
+    "Python vs SQL"
+  ]
+}
