@@ -1,0 +1,33 @@
+{
+  "service_checks": 12,
+  "ui_checks": [
+    "Overview KPI reconciliation and charts",
+    "Offline question returns regional report",
+    "Global business KPIs and export control",
+    "Bound regional filter and cache-hit parity",
+    "Sales and profit by region and export control",
+    "Profit by category and export control",
+    "Subcategory performance and export control",
+    "Region and category comparison and export control",
+    "Monthly sales trend and export control",
+    "Loss-making lines by region and export control",
+    "Average order value by region and export control",
+    "Three forecast months, historical error and chart",
+    "Gateway denial and redacted audit table"
+  ],
+  "security_checks": 50,
+  "benchmark": {
+    "duckdb_mean_speedup": 2.6952633752717983,
+    "duckdb_max_speedup": 4.170909832028397,
+    "warm_mean_speedup": 12.02897029601241,
+    "warm_max_speedup": 17.378247555072605,
+    "duckdb_build_ms": 12166.9224,
+    "m2_executions": 360,
+    "m3_executions": 600
+  },
+  "source_sha256": "305ea69ecac6af8c53750f4862f9a6ff6bcb325ce42be9133f290e115bb42b23",
+  "visual_review": "Nine desktop captures",
+  "local_model_example": "Regional selection shown",
+  "csv_content_verified": false,
+  "original_configuration_flags": 1
+}
