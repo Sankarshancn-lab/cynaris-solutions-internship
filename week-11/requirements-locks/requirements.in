@@ -1,0 +1,4 @@
+plotly==6.3.1
+python-pptx==1.0.2
+pytest==8.4.2
+ruff==0.14.3

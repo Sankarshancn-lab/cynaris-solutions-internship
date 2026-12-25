@@ -1,0 +1,32 @@
+services:
+  warehouse:
+    image: ${PG_IMAGE:?}
+    environment:
+      POSTGRES_USER: studio
+      POSTGRES_PASSWORD: ${PG_PASSWORD:?}
+      POSTGRES_DB: retail
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U studio -d retail"]
+      interval: 4s
+      timeout: 4s
+      retries: 30
+  superset:
+    build:
+      context: ./superset
+      args:
+        BASE: ${SS_IMAGE:?}
+    depends_on:
+      warehouse:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${SS_PORT:?}:8088"
+    environment:
+      SUPERSET_CONFIG_PATH: /app/studio_config.py
+      SUPERSET_SECRET_KEY: ${SS_SECRET:?}
+      STUDIO_META: ${META_PASSWORD:?}
+      STUDIO_ADMIN: ${ADMIN_PASSWORD:?}
+    command: ["gunicorn", "--bind", "0.0.0.0:8088", "--workers", "1", "--threads", "4", "--timeout", "180", "superset.app:create_app()"]
+volumes:
+  pgdata:

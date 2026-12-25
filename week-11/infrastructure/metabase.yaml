@@ -1,0 +1,16 @@
+services:
+  metabase:
+    image: ${MB_IMAGE:?}
+    ports:
+      - "127.0.0.1:${MB_PORT:?}:3000"
+    environment:
+      MB_DB_TYPE: postgres
+      MB_DB_HOST: warehouse
+      MB_DB_PORT: "5432"
+      MB_DB_DBNAME: ml11meta
+      MB_DB_USER: ml11meta
+      MB_DB_PASS: ${MB_META_PASSWORD:?}
+      MB_ENCRYPTION_SECRET_KEY: ${MB_ENCRYPTION:?}
+      MB_ANON_TRACKING_ENABLED: "false"
+      MB_SITE_URL: http://127.0.0.1:${MB_PORT:?}
+      JAVA_TOOL_OPTIONS: "-Xms128m -Xmx1024m"
