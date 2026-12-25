@@ -1,0 +1,68 @@
+name: MetricLoom checks
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Configure Git for isolated test repositories
+        run: |
+          git config --global user.name "CI fixture"
+          git config --global user.email "ci@example.invalid"
+      - name: Install analytics dependencies
+        run: python -m pip install -r week-12/requirements.txt
+      - name: Check installed dependency compatibility
+        run: python -m pip check
+      - name: Check syntax across tracked weekly Python modules
+        run: |
+          python - <<'PYCODE'
+          import pathlib, subprocess
+          paths = subprocess.check_output(['git','ls-files','-z']).decode().split(chr(0))
+          files = [p for p in paths if p.startswith('week-') and p.endswith('.py')]
+          for p in files:
+              compile(pathlib.Path(p).read_bytes(), p, 'exec')
+          print('Compiled', len(files), 'weekly sources')
+          PYCODE
+      - name: Run six capstone self-tests with synthetic fixtures
+        shell: bash
+        working-directory: week-12
+        env:
+          STREAMLIT_BROWSER_GATHER_USAGE_STATS: 'false'
+        run: |
+          set -euo pipefail
+          for n in 1 2 3 4 5 6; do
+            python -B "p74_w12_m${n}.py" --self-test
+          done
+  week-one:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Week 1 test dependencies
+        run: |
+          python -m pip install pytest
+          if test -f week-01-data-foundations-sql/requirements.txt; then
+            python -m pip install -r week-01-data-foundations-sql/requirements.txt
+          elif test -f requirements.txt; then
+            python -m pip install -r requirements.txt
+          else
+            python -m pip install 'pandas<3' duckdb numpy
+          fi
+      - name: Run the existing Week 1 suite explicitly
+        run: python -m pytest -q week-01-data-foundations-sql
